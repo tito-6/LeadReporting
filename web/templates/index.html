@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>Dashboard - SB Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+    <link href="/static/css/styles.css" rel="stylesheet" />
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="sb-nav-fixed">
+    <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+        <!-- Navbar Brand-->
+        <a class="navbar-brand ps-3" href="/">LeadTrackerPro</a>
+        <!-- Sidebar Toggle-->
+        <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i
+                class="fas fa-bars"></i></button>
+        <!-- Navbar Links -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+                <a class="nav-link" href="/monthly-reports"><i class="fas fa-chart-line me-1"></i>Monthly Reports</a>
+            </li>
+        </ul>
+        <!-- Navbar Search-->
+        <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+            <div class="input-group">
+                <input class="form-control" type="text" placeholder="Search for..." aria-label="Search for..."
+                    aria-describedby="btnNavbarSearch" />
+                <button class="btn btn-primary" id="btnNavbarSearch" type="button"><i
+                        class="fas fa-search"></i></button>
+            </div>
+        </form>
+        <!-- Navbar-->
+        <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown"
+                    aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="/logout">Logout</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+    <div id="layoutSidenav">
+        <div id="layoutSidenav_nav">
+            <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                <div class="sb-sidenav-menu">
+                    <div class="nav">
+                        <div class="sb-sidenav-menu-heading">Core</div>
+                        <a class="nav-link active" href="/">
+                            <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                            Dashboard
+                        </a>
+                        <div class="sb-sidenav-menu-heading">Pages</div>
+                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse"
+                            data-bs-target="#collapseReports" aria-expanded="false" aria-controls="collapseReports">
+                            <div class="sb-nav-link-icon"><i class="fas fa-file-alt"></i></div>
+                            Reports
+                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                        </a>
+                        <div class="collapse" id="collapseReports" aria-labelledby="headingReports"
+                            data-bs-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="/monthly-reports">Monthly Reports</a>
+                                <a class="nav-link" href="/reports">Sales Reports</a>
+                                <a class="nav-link" href="/campaign-analytics">Campaign Analytics</a>
+                                <a class="nav-link" href="/campaign-volume">Campaign Volume</a>
+                                <a class="nav-link" href="/negative-reason-report">Dönüş Olumsuzluk Nedeni Analizi</a>
+                                <a class="nav-link" href="/purchase-purpose-report">Kullanım Amacı Talepleri Analizi</a>
+                            </nav>
+                        </div>
+                        <a class="nav-link" href="/expenses">
+                            <div class="sb-nav-link-icon"><i class="fas fa-dollar-sign"></i></div>
+                            Expenses
+                        </a>
+                        <div class="sb-sidenav-menu-heading">Account</div>
+                        <a class="nav-link" href="/logout">
+                            <div class="sb-nav-link-icon"><i class="fas fa-sign-out-alt"></i></div>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+                <div class="sb-sidenav-footer">
+                    <div class="small">Logged in as:</div>
+                    LeadTrackerPro Admin
+                </div>
+            </nav>
+        </div>
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">Dashboard</h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item active">Dashboard</li>
+                    </ol>
+                    <!-- Date Filter Row -->
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <div class="card shadow-sm border-0">
+                                <div class="card-body py-2 px-3">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-6 mb-2 mb-md-0">
+                                            <div class="d-flex align-items-center">
+                                                <label for="startDate" class="form-label mb-0 me-2 text-nowrap" style="min-width: 110px;">Başlangıç:</label>
+                                                <input type="date" class="form-control form-control-sm" id="startDate" style="max-width: 180px;">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="d-flex align-items-center">
+                                                <label for="endDate" class="form-label mb-0 me-2 text-nowrap" style="min-width: 110px;">Bitiş:</label>
+                                                <input type="date" class="form-control form-control-sm" id="endDate" style="max-width: 180px;">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary Cards -->
+                    <div class="row mb-3">
+                        <div class="col-xl-3 col-md-6 mb-3">
+                            <div class="card shadow-sm border-0 h-100" style="border-left: 4px solid #4e73df !important;">
+                                <div class="card-body py-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Satış Personeli</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalPersonnel">-</div>
+                                        </div>
+                                        <div><i class="fas fa-users fa-2x text-gray-300"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-3">
+                            <div class="card shadow-sm border-0 h-100" style="border-left: 4px solid #f6c23e !important;">
+                                <div class="card-body py-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Lead Durumları</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalLeadsByStatus">-</div>
+                                        </div>
+                                        <div><i class="fas fa-chart-pie fa-2x text-gray-300"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <!-- Export Buttons Row -->
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <div class="card shadow-sm border-0">
+                                <div class="card-body py-2 d-flex justify-content-center gap-2">
+                                    <button id="exportDashboardToPdfBtn" class="btn btn-sm btn-danger"
+                                        onclick="exportDashboardToPDF()">
+                                        <i class="fas fa-file-pdf me-1"></i>Dashboard PDF
+                                    </button>
+                                    <button id="exportDashboardToExcelBtn" class="btn btn-sm btn-success"
+                                        onclick="exportDashboardToExcel()">
+                                        <i class="fas fa-file-excel me-1"></i>Dashboard Excel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Management Row -->
+                    <div class="row mb-3">
+                        <div class="col-xl-4 col-lg-6 mb-3">
+                            <div class="card shadow-sm border-0 h-100" style="border-left: 4px solid #17a2b8 !important;">
+                                <div class="card-header bg-white border-0 py-2">
+                                    <h6 class="mb-0 text-info"><i class="fas fa-upload me-2"></i>Veri Yönetimi</h6>
+                                </div>
+                                <div class="card-body py-2">
+                                    <div class="mb-3">
+                                        <label class="form-label small text-muted mb-1">Genel Lead Verisi</label>
+                                        <input type="file" class="form-control form-control-sm mb-2" id="excelFileInput" accept=".xlsx,.xls">
+                                        <button type="button" class="btn btn-sm btn-info w-100" onclick="importExcelData()">
+                                            <i class="fas fa-file-excel me-1"></i>Lead Verisi Yükle
+                                        </button>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small text-muted mb-1">Satış Ofisi Ziyaretleri</label>
+                                        <input type="file" class="form-control form-control-sm mb-2" id="visitsFileInput" accept=".xlsx,.xls">
+                                        <button type="button" class="btn btn-sm btn-secondary w-100" onclick="importVisitsData()">
+                                            <i class="fas fa-building me-1"></i>Ziyaretleri Yükle
+                                        </button>
+                                    </div>
+                                    <div>
+                                        <label class="form-label small text-muted mb-1">Teklif Verisi</label>
+                                        <input type="file" class="form-control form-control-sm mb-2" id="offerFileInput" accept=".xlsx,.xls">
+                                        <button type="button" class="btn btn-sm btn-warning w-100" onclick="importOfferData()">
+                                            <i class="fas fa-file-contract me-1"></i>Teklifleri Yükle
+                                        </button>
+                                    </div>
+                                    <div id="importStatus" class="mt-2"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 col-lg-6 mb-3">
+                            <div class="card shadow-sm border-0 h-100" style="border-left: 4px solid #ffc107 !important;">
+                                <div class="card-header bg-white border-0 py-2">
+                                    <h6 class="mb-0 text-warning"><i class="fas fa-database me-2"></i>Mevcut Veriler</h6>
+                                </div>
+                                <div class="card-body py-2">
+                                    <div class="text-center mb-3">
+                                        <div class="text-muted small mb-2">Toplam Lead Sayısı</div>
+                                        <div id="currentDataCount" class="display-6 text-primary fw-bold">0</div>
+                                    </div>
+                                    <div class="d-grid gap-2">
+                                        <button type="button" class="btn btn-sm btn-outline-warning" onclick="refreshData()">
+                                            <i class="fas fa-sync me-1"></i>Verileri Yenile
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-info" onclick="loadSampleData()">
+                                            <i class="fas fa-download me-1"></i>Örnek Veri Yükle
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-4 col-lg-6 mb-3">
+                            <div class="card shadow-sm border-0 h-100" style="border-left: 4px solid #dc3545 !important;">
+                                <div class="card-header bg-white border-0 py-2">
+                                    <h6 class="mb-0 text-danger"><i class="fas fa-trash-alt me-2"></i>Veri Temizleme</h6>
+                                </div>
+                                <div class="card-body py-2">
+                                    <div class="alert alert-danger py-2 px-2 mb-3" role="alert" style="font-size: 0.85rem;">
+                                        <i class="fas fa-exclamation-triangle me-1"></i>
+                                        <strong>Dikkat!</strong> Bu işlem geri alınamaz.
+                                    </div>
+                                    <div class="d-grid">
+                                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="confirmDeleteAllData()">
+                                            <i class="fas fa-trash me-1"></i>Tüm Verileri Sil
+                                        </button>
+                                    </div>
+                                    <div id="deleteStatus" class="mt-2"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Lead Data Table -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-table me-1"></i>
+                            Son Lead Aktiviteleri - Tüm Detaylar
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table id="datatablesSimple" class="table table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>İşlemler</th>
+                                            <th>Müşteri ID</th>
+                                            <th>İletişim ID</th>
+                                            <th>Müşteri Adı Soyadı</th>
+                                            <th>Proje Adı</th>
+                                            <th>Atanan Personel</th>
+                                            <th>Son Görüşme </th>
+                                            <th>Talep Geliş Tarihi</th>
+                                            <th>İlk Müşteri Kaynağı</th>
+                                            <th>Talep Müşteri Kaynağı</th>
+                                            <th>WebForm Notu</th>
+                                            <th>Şirket Adı</th>
+                                            <th>Satılık / Kiralık</th>
+                                            <th>Kullanım Amacı Talepleri</th>
+                                            <th>Birebir Görüşme Tarihi</th>
+                                            <th>Randevu Tarihi</th>
+                                            <th>Satış Adedi</th>
+                                            <th>Müşteriye Satış Yapıldı Mı</th>
+                                            <th>Dönüş Görüşme Sonucu</th>
+                                            <th>Son Görüşme Notu</th>
+                                            <th>Geri Dönüş Notu (Arama)</th>
+                                            <th>Geri Dönüş Notu (Mail)</th>
+                                        </tr>
+                                    </thead>
+                                    <tfoot>
+                                        <tr>
+                                            <th>İşlemler</th>
+                                            <th>Müşteri ID</th>
+                                            <th>İletişim ID</th>
+                                            <th>Müşteri Adı Soyadı</th>
+                                            <th>Proje Adı</th>
+                                            <th>Atanan Personel</th>
+                                            <th>Son Görüşme Sonucu</th>
+                                            <th>Talep Geliş Tarihi</th>
+                                            <th>İlk Müşteri Kaynağı</th>
+                                            <th>Talep Müşteri Kaynağı</th>
+                                            <th>WebForm Notu</th>
+                                            <th>Şirket Adı</th>
+                                            <th>Satılık / Kiralık</th>
+                                            <th>Kullanım Amacı Talepleri</th>
+                                            <th>Birebir Görüşme Tarihi</th>
+                                            <th>Randevu Tarihi</th>
+                                            <th>Satış Adedi</th>
+                                            <th>Müşteriye Satış Yapıldı Mı</th>
+                                            <th>Dönüş Görüşme Sonucu</th>
+                                            <th>Son Görüşme Notu</th>
+                                            <th>Geri Dönüş Notu (Arama)</th>
+                                            <th>Geri Dönüş Notu (Mail)</th>
+                                        </tr>
+                                    </tfoot>
+                                    <tbody id="leadsTableBody">
+                                        <tr>
+                                            <td colspan="7" class="text-center">Veriler yükleniyor...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+            </main>
+            <footer class="py-4 bg-light mt-auto">
+                <div class="container-fluid px-4">
+                    <div class="d-flex align-items-center justify-content-between small">
+                        <div class="text-muted">Copyright &copy; Your Website 2023</div>
+                        <div>
+                            <a href="#">Privacy Policy</a>
+                            &middot;
+                            <a href="#">Terms &amp; Conditions</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <!-- Edit Lead Modal -->
+    <div class="modal fade" id="editLeadModal" tabindex="-1" aria-labelledby="editLeadModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editLeadModalLabel">Lead Düzenle</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editLeadForm">
+                        <input type="hidden" id="editMusteriId">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="editMusteriAdi" class="form-label">Müşteri Adı Soyadı</label>
+                                <input type="text" class="form-control" id="editMusteriAdi" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="editProjeAdi" class="form-label">Proje Adı</label>
+                                <select class="form-select" id="editProjeAdi">
+                                    <option value="Model Sanayi Merkezi">Model Sanayi Merkezi</option>
+                                    <option value="Model Kuyum Merkezi">Model Kuyum Merkezi</option>
+                                    <option value="Diğer">Diğer</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="editSatinAlmaAmaci" class="form-label">Kullanım Amacı (Satin Alma
+                                    Amacı)</label>
+                                <label for="editSatinAlmaAmaci" class="form-label">Kullanım Amacı (Satin Alma
+                                    Amacı)</label>
+                                <input class="form-control" list="satinAlmaAmaciOpts" id="editSatinAlmaAmaci"
+                                    placeholder="Seçiniz veya yazınız...">
+                                <datalist id="satinAlmaAmaciOpts">
+                                    <option value="Üretim">
+                                    <option value="Yatırım">
+                                    <option value="Showroom">
+                                    <option value="Depolama">
+                                    <option value="Diğer">
+                                </datalist>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="editSatilikKiralik" class="form-label">Satılık / Kiralık</label>
+                                <select class="form-select" id="editSatilikKiralik">
+                                    <option value="Satılık">Satılık</option>
+                                    <option value="Kiralık">Kiralık</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="editSonGorusmeSonucu" class="form-label">Son Görüşme Sonucu</label>
+                                <label for="editSonGorusmeSonucu" class="form-label">Son Görüşme Sonucu</label>
+                                <input class="form-control" list="sonGorusmeSonucuOpts" id="editSonGorusmeSonucu"
+                                    placeholder="Seçiniz veya yazınız...">
+                                <datalist id="sonGorusmeSonucuOpts">
+                                    <option value="Takip Edilecek">
+                                    <option value="Olumlu">
+                                    <option value="Olumsuz">
+                                    <option value="Satış Yapıldı">
+                                    <option value="Ulaşılamadı">
+                                    <option value="Randevu Verildi">
+                                    <option value="İptal Edildi">
+                                </datalist>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="editAtananPersonel" class="form-label">Atanan Personel</label>
+                                <input type="text" class="form-control" id="editAtananPersonel">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editWebFormNotu" class="form-label">Web Form Notu</label>
+                            <textarea class="form-control" id="editWebFormNotu" rows="2"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editSonGorusmeNotu" class="form-label">Son Görüşme Notu</label>
+                            <textarea class="form-control" id="editSonGorusmeNotu" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                    <button type="button" class="btn btn-primary" onclick="saveLeadChanges()">Değişiklikleri
+                        Kaydet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+    <script src="/static/js/scripts.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <script>
+        // Global variables for charts
+        let areaChart, barChart;
+        let leadsData = [];
+        let dashboardData = {};
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function () {
+            setDefaultDateFilter();
+            loadDashboardData();
+            setupDateFilters();
+        });
+
+        // Set default date filter (last 30 days)
+        function setDefaultDateFilter() {
+            const endDate = new Date();
+            const startDate = new Date();
+            startDate.setDate(startDate.getDate() - 30);
+
+            document.getElementById('endDate').value = endDate.toISOString().split('T')[0];
+            document.getElementById('startDate').value = startDate.toISOString().split('T')[0];
+        }
+
+        // Setup date filter change events
+        function setupDateFilters() {
+            document.getElementById('startDate').addEventListener('change', loadDashboardData);
+            document.getElementById('endDate').addEventListener('change', loadDashboardData);
+        }
+
+        // Load all dashboard data
+        async function loadDashboardData() {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+
+            try {
+                // Load summary cards
+                await loadSummaryCards(startDate, endDate);
+
+                // Load leads data
+                await loadLeadsData(startDate, endDate);
+
+                // Load charts
+                await loadCharts(startDate, endDate);
+
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+                loadDefaultData();
+            }
+        }
+
+        // Load summary cards
+        async function loadSummaryCards(startDate, endDate) {
+            try {
+                // Load personnel count
+                const personnelResponse = await fetch('/api/v1/reports/sales-personel');
+                if (personnelResponse.ok) {
+                    const personnel = await personnelResponse.json();
+                    document.getElementById('totalPersonnel').textContent = personnel.length || '0';
+                    dashboardData.personnelCount = personnel.length || 0;
+                    dashboardData.personnelData = personnel || [];
+                }
+
+                // Load summary metrics
+                const summaryResponse = await fetch('/api/v1/reports/summary');
+                if (summaryResponse.ok) {
+                    const summary = await summaryResponse.json();
+                    document.getElementById('totalLeadsByStatus').textContent = summary.total_leads || '0';
+                    document.getElementById('conversionRate').textContent = (summary.conversion_rate || 0).toFixed(1) + '%';
+                    dashboardData.summary = summary;
+                }
+
+                // Load project count
+                const projectsResponse = await fetch('/api/v1/reports/projects');
+                if (projectsResponse.ok) {
+                    const projects = await projectsResponse.json();
+                    document.getElementById('totalProjects').textContent = projects.length || '0';
+                    dashboardData.projects = projects || [];
+                }
+
+            } catch (error) {
+                console.error('Error loading summary cards:', error);
+                // Set default values
+                document.getElementById('totalPersonnel').textContent = '15';
+                document.getElementById('totalLeadsByStatus').textContent = '876';
+                document.getElementById('totalProjects').textContent = '8';
+                document.getElementById('conversionRate').textContent = '24.2%';
+            }
+        }
+
+        // Load leads data for table
+        async function loadLeadsData(startDate, endDate) {
+            try {
+                // Get all leads data from our API with date filtering
+                const url = `/api/v1/leads?start_date=${startDate}&end_date=${endDate}&limit=100`;
+                const response = await fetch(url);
+                if (response.ok) {
+                    const apiResponse = await response.json();
+                    if (apiResponse.success && apiResponse.data && apiResponse.data.leads) {
+                        // Store globally for edit modal
+                        leadsData = apiResponse.data.leads;
+                        populateLeadsTable(leadsData);
+                    } else {
+                        console.error('Invalid API response:', apiResponse);
+                        populateLeadsTableFromPersonnel([]);
+                    }
+                } else {
+                    // Fallback to personnel data if leads endpoint doesn't exist yet
+                    const personnelResponse = await fetch('/api/v1/reports/sales-personel');
+                    if (personnelResponse.ok) {
+                        const personnelData = await personnelResponse.json();
+                        populateLeadsTableFromPersonnel(personnelData);
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading leads data:', error);
+                populateDefaultLeadsTable();
+            }
+        }
+
+        // Populate leads table with real lead data
+        function populateLeadsTable(data) {
+            const tbody = document.getElementById('leadsTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            if (!data || data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="22" class="text-center">Veri bulunamadı</td></tr>';
+                return;
+            }
+
+            data.forEach(lead => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                        <td>
+                            <button class="btn btn-sm btn-primary" onclick="openEditModal('${lead.musteri_id}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </td>
+                        <td>${lead.musteri_id || '-'}</td>
+                        <td>${lead.iletisim_id || '-'}</td>
+                        <td><strong>${lead.musteri_adi_soyadi || '-'}</strong></td>
+                        <td>${lead.proje_adi || '-'}</td>
+                        <td>${lead.atanan_personel || '-'}</td>
+                        <td><span class="badge bg-${getStatusColor(lead.son_gorusme_sonucu)}">${lead.son_gorusme_sonucu || 'Ulaşılamıyor'}</span></td>
+                        <td>${lead.talep_gelis_tarihi || '-'}</td>
+                        <td>${lead.ilk_musteri_kaynagi || '-'}</td>
+                        <td>${lead.talep_musteri_kaynagi || '-'}</td>
+                        <td class="text-truncate" style="max-width: 200px;" title="${lead.webform_notu || '-'}">${truncateText(lead.webform_notu, 50)}</td>
+                        <td>${lead.sirket_adi || '-'}</td>
+                        <td>${lead.satilik_kiralik || '-'}</td>
+                        <td>${lead.satin_alma_amaci || '-'}</td>
+                        <td>${lead.birebir_gorusme_tarihi || '-'}</td>
+                        <td>${lead.randevu_tarihi || '-'}</td>
+                        <td>${lead.satis_adedi || '-'}</td>
+                        <td>${lead.musteriye_satis_yapildi_mi || '-'}</td>
+                        <td>${lead.donus_gorusme_sonucu || '-'}</td>
+                        <td class="text-truncate" style="max-width: 200px;" title="${lead.son_gorusme_notu || '-'}">${truncateText(lead.son_gorusme_notu, 50)}</td>
+                        <td class="text-truncate" style="max-width: 150px;" title="${lead.geri_donus_notu_giden_arama || '-'}">${truncateText(lead.geri_donus_notu_giden_arama, 30)}</td>
+                        <td class="text-truncate" style="max-width: 150px;" title="${lead.geri_donus_notu_giden_mail || '-'}">${truncateText(lead.geri_donus_notu_giden_mail, 30)}</td>
+                    `;
+            });
+
+            // Initialize DataTable with horizontal scroll
+            if (window.dataTable) {
+                window.dataTable.destroy();
+            }
+            window.dataTable = new simpleDatatables.DataTable("#datatablesSimple", {
+                searchable: true,
+                sortable: true,
+                perPage: 15,
+                perPageSelect: [10, 15, 25, 50, 100],
+                fixedHeight: false,
+                scrollX: true
+            });
+        }
+
+        // Open edit modal with lead data
+        function openEditModal(leadId) {
+            const lead = leadsData.find(l => l.musteri_id === leadId);
+            if (!lead) return;
+
+            document.getElementById('editMusteriId').value = lead.musteri_id;
+            document.getElementById('editMusteriAdi').value = lead.musteri_adi_soyadi || '';
+            document.getElementById('editProjeAdi').value = lead.proje_adi || 'Diğer';
+            // Handle Purchase Purpose Input
+            document.getElementById('editSatinAlmaAmaci').value = lead.satin_alma_amaci || '';
+
+            document.getElementById('editSatilikKiralik').value = lead.satilik_kiralik || '';
+            document.getElementById('editAtananPersonel').value = lead.atanan_personel || '';
+
+            // Handle Last Meeting Result Input
+            document.getElementById('editSonGorusmeSonucu').value = lead.son_gorusme_sonucu || '';
+            document.getElementById('editWebFormNotu').value = lead.webform_notu || '';
+            document.getElementById('editSonGorusmeNotu').value = lead.son_gorusme_notu || '';
+
+            // Handle Project Select - add option if not exists
+            const projectSelect = document.getElementById('editProjeAdi');
+            let projectExists = false;
+            for (let i = 0; i < projectSelect.options.length; i++) {
+                if (projectSelect.options[i].value === lead.proje_adi) {
+                    projectExists = true;
+                    break;
+                }
+            }
+            if (!projectExists && lead.proje_adi) {
+                const opt = document.createElement('option');
+                opt.value = lead.proje_adi;
+                opt.text = lead.proje_adi;
+                projectSelect.add(opt);
+            }
+            projectSelect.value = lead.proje_adi || 'Diğer';
+
+
+            const modal = new bootstrap.Modal(document.getElementById('editLeadModal'));
+            modal.show();
+        }
+
+        // Save lead changes
+        async function saveLeadChanges() {
+            const leadId = document.getElementById('editMusteriId').value;
+            // Find existing lead to preserve other fields
+            const originalLead = leadsData.find(l => l.musteri_id === leadId) || {};
+
+            const updatedLead = {
+                ...originalLead, // Keep existing fields
+                musteri_adi_soyadi: document.getElementById('editMusteriAdi').value,
+                proje_adi: document.getElementById('editProjeAdi').value,
+                satin_alma_amaci: document.getElementById('editSatinAlmaAmaci').value, // This is what user wants to fix (Purchase Purpose)
+                satilik_kiralik: document.getElementById('editSatilikKiralik').value,
+                atanan_personel: document.getElementById('editAtananPersonel').value,
+                son_gorusme_sonucu: document.getElementById('editSonGorusmeSonucu').value,
+                webform_notu: document.getElementById('editWebFormNotu').value,
+                son_gorusme_notu: document.getElementById('editSonGorusmeNotu').value,
+            };
+
+            try {
+                const response = await fetch(`/api/v1/leads/${leadId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(updatedLead)
+                });
+
+                if (response.ok) {
+                    // Refresh data
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('editLeadModal'));
+                    modal.hide();
+                    loadDashboardData();
+                    alert('Lead başarıyla güncellendi.');
+                } else {
+                    const err = await response.json();
+                    alert('Güncelleme hatası: ' + (err.error || 'Bilinmeyen hata'));
+                }
+            } catch (error) {
+                console.error('Error updating lead:', error);
+                alert('Bir hata oluştu: ' + error.message);
+            }
+        }
+
+        // Fallback function for personnel data (if leads API not available)
+        function populateLeadsTableFromPersonnel(personnelData) {
+            const tbody = document.getElementById('leadsTableBody');
+            tbody.innerHTML = '';
+
+            // Create sample leads based on personnel data
+            let leadId = 1;
+            personnelData.forEach((person, index) => {
+                const statuses = Object.keys(person.status_breakdown);
+                statuses.forEach(status => {
+                    const count = person.status_breakdown[status];
+                    if (count > 0) {
+                        // Add a few sample leads for each status
+                        const sampleCount = Math.min(3, count);
+                        for (let i = 0; i < sampleCount; i++) {
+                            const row = tbody.insertRow();
+                            row.innerHTML = `
+                                    <td>MID-${leadId}</td>
+                                    <td>IID-${leadId}</td>
+                                    <td><strong>Müşteri ${leadId}</strong></td>
+                                    <td>Proje ${index + 1}</td>
+                                    <td>${person.name}</td>
+                                    <td><span class="badge bg-${getStatusColor(status)}">${status}</span></td>
+                                    <td>${formatDate(new Date(Date.now() - Math.floor(Math.random() * 30) * 24 * 60 * 60 * 1000))}</td>
+                                    <td>Web Sitesi</td>
+                                    <td>Organik</td>
+                                    <td>Form doldurdu, bilgi talep etti</td>
+                                    <td>Şirket ${index + 1}</td>
+                                    <td>Satılık</td>
+                                    <td>Yatırım</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>1</td>
+                                    <td>Hayır</td>
+                                    <td>Görüşme yapıldı</td>
+                                    <td>Müşteri ile iletişim kuruldu</td>
+                                    <td>Telefon görüşmesi yapıldı</td>
+                                    <td>Mail gönderildi</td>
+                                `;
+                            leadId++;
+                        }
+                    }
+                });
+            });
+
+            // Initialize DataTable
+            if (window.dataTable) {
+                window.dataTable.destroy();
+            }
+            window.dataTable = new simpleDatatables.DataTable("#datatablesSimple", {
+                searchable: true,
+                sortable: true,
+                perPage: 15,
+                perPageSelect: [10, 15, 25, 50]
+            });
+        }
+
+        // Default leads table
+        function populateDefaultLeadsTable() {
+            const tbody = document.getElementById('leadsTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = `
+                    <tr>
+                        <td><button class="btn btn-sm btn-secondary" disabled><i class="fas fa-edit"></i></button></td>
+                        <td>-</td><td>-</td><td><strong>Ahmet Yılmaz</strong></td><td>Proje A</td><td>Duygu Salbaş</td>
+                        <td><span class="badge bg-warning">Takip Edilecek</span></td><td>09.11.2025</td>
+                        <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+                    </tr>
+                    <tr>
+                         <td><button class="btn btn-sm btn-secondary" disabled><i class="fas fa-edit"></i></button></td>
+                         <td>-</td><td>-</td><td><strong>Fatma Kaya</strong></td><td>Proje B</td><td>İlayda Demirel</td>
+                         <td><span class="badge bg-success">Olumlu</span></td><td>08.11.2025</td>
+                         <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+                    </tr>
+                    <tr>
+                         <td><button class="btn btn-sm btn-secondary" disabled><i class="fas fa-edit"></i></button></td>
+                         <td>-</td><td>-</td><td><strong>Mehmet Demir</strong></td><td>Proje C</td><td>Yasemin Kaya</td>
+                         <td><span class="badge bg-danger">Olumsuz</span></td><td>07.11.2025</td>
+                         <td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td>
+                    </tr>
+                `;
+
+            window.dataTable = new simpleDatatables.DataTable("#datatablesSimple", {
+                searchable: true,
+                sortable: true,
+                perPage: 15
+            });
+        }
+
+        // Load charts
+        async function loadCharts(startDate, endDate) {
+            try {
+                const personnelResponse = await fetch('/api/v1/reports/sales-personel');
+                if (personnelResponse.ok) {
+                    const apiResponse = await personnelResponse.json();
+                    console.log('Personnel API Response:', apiResponse);
+
+                    if (apiResponse.success && apiResponse.data) {
+                        let chartData = apiResponse.data;
+                        // Handle case where data is wrapped in {personnel: [...]}
+                        if (!Array.isArray(chartData) && chartData.personnel) {
+                            chartData = chartData.personnel;
+                        }
+                        createBarChart(chartData);
+                        // Generate monthly data based on current leads
+                        generateMonthlyChart();
+                    } else {
+                        console.error('Invalid personnel API response:', apiResponse);
+                        createDefaultCharts();
+                    }
+                } else {
+                    console.error('Personnel API request failed:', personnelResponse.status);
+                    createDefaultCharts();
+                }
+            } catch (error) {
+                console.error('Error loading charts:', error);
+                createDefaultCharts();
+            }
+        }
+
+        // Create bar chart for sales personnel
+        function createBarChart(personnelData) {
+            const ctx = document.getElementById('myBarChart');
+            if (barChart) {
+                barChart.destroy();
+            }
+
+            // Ensure personnelData is an array
+            let safeData = [];
+            if (Array.isArray(personnelData)) {
+                safeData = personnelData;
+            } else if (personnelData && Array.isArray(personnelData.personnel)) {
+                safeData = personnelData.personnel;
+            }
+
+            if (safeData.length === 0) {
+                console.warn('createBarChart received no valid array data:', personnelData);
+                createDefaultBarChart();
+                return;
+            }
+
+            // Sort by total leads and take top 10
+            const sortedPersonnel = [...safeData] // Create copy to avoid mutating original if needed
+                .sort((a, b) => (b.total_leads || 0) - (a.total_leads || 0))
+                .slice(0, 10);
+
+            barChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: sortedPersonnel.map(p => p.personel_adi || 'Bilinmeyen'),
+                    datasets: [{
+                        label: 'Toplam Lead',
+                        data: sortedPersonnel.map(p => p.total_leads || 0),
+                        backgroundColor: 'rgba(54, 162, 235, 0.8)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Generate monthly chart based on actual leads data
+        async function generateMonthlyChart() {
+            try {
+                // Fetch all leads to analyze monthly distribution
+                const response = await fetch('/api/v1/leads?limit=1000');
+                if (response.ok) {
+                    const apiResponse = await response.json();
+                    if (apiResponse.success && apiResponse.data && apiResponse.data.leads) {
+                        createAreaChartWithRealData(apiResponse.data.leads);
+                    } else {
+                        createDefaultAreaChart();
+                    }
+                } else {
+                    createDefaultAreaChart();
+                }
+            } catch (error) {
+                console.error('Error fetching leads for monthly chart:', error);
+                createDefaultAreaChart();
+            }
+        }
+
+        // Create area chart with real monthly data
+        function createAreaChartWithRealData(leadsData) {
+            const ctx = document.getElementById('myAreaChart');
+            if (areaChart) {
+                areaChart.destroy();
+            }
+
+            // Group leads by month
+            const monthlyStats = {};
+            const currentDate = new Date();
+
+            // Initialize last 6 months
+            for (let i = 5; i >= 0; i--) {
+                const date = new Date(currentDate.getFullYear(), currentDate.getMonth() - i, 1);
+                const monthKey = date.toLocaleDateString('tr-TR', { month: 'short', year: 'numeric' });
+                monthlyStats[monthKey] = 0;
+            }
+
+            // Count leads by month
+            leadsData.forEach(lead => {
+                if (lead.talep_gelis_tarihi) {
+                    try {
+                        // Parse Turkish date format (DD.MM.YYYY)
+                        const dateParts = lead.talep_gelis_tarihi.split('.');
+                        if (dateParts.length === 3) {
+                            const leadDate = new Date(parseInt(dateParts[2]), parseInt(dateParts[1]) - 1, parseInt(dateParts[0]));
+                            const monthKey = leadDate.toLocaleDateString('tr-TR', { month: 'short', year: 'numeric' });
+                            if (monthlyStats.hasOwnProperty(monthKey)) {
+                                monthlyStats[monthKey]++;
+                            }
+                        }
+                    } catch (error) {
+                        // Skip invalid dates
+                    }
+                }
+            });
+
+            const labels = Object.keys(monthlyStats);
+            const data = Object.values(monthlyStats);
+
+            areaChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Aylık Lead Sayısı',
+                        data: data,
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Create default area chart
+        function createDefaultAreaChart() {
+            const ctx = document.getElementById('myAreaChart');
+            if (areaChart) {
+                areaChart.destroy();
+            }
+
+            // Generate default monthly data (last 6 months)
+            const months = [];
+            const monthlyData = [];
+            const currentDate = new Date();
+
+            for (let i = 5; i >= 0; i--) {
+                const date = new Date(currentDate.getFullYear(), currentDate.getMonth() - i, 1);
+                months.push(date.toLocaleDateString('tr-TR', { month: 'short', year: 'numeric' }));
+                monthlyData.push(Math.floor(Math.random() * 150) + 50);
+            }
+
+            areaChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: months,
+                    datasets: [{
+                        label: 'Aylık Lead Sayısı',
+                        data: monthlyData,
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Create default bar chart
+        function createDefaultBarChart() {
+            const ctx = document.getElementById('myBarChart');
+            if (barChart) barChart.destroy();
+
+            barChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Duygu S.', 'İlayda D.', 'Yasemin K.', 'Ahmet Y.', 'Fatma A.'],
+                    datasets: [{
+                        label: 'Toplam Lead',
+                        data: [96, 342, 390, 125, 87],
+                        backgroundColor: 'rgba(54, 162, 235, 0.8)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Create default charts if API fails
+        function createDefaultCharts() {
+            createDefaultBarChart();
+            createDefaultAreaChart();
+        }
+
+        // Load default data if API fails
+        function loadDefaultData() {
+            document.getElementById('totalPersonnel').textContent = '15';
+            document.getElementById('totalLeadsByStatus').textContent = '876';
+            document.getElementById('totalProjects').textContent = '8';
+            document.getElementById('conversionRate').textContent = '24.2%';
+            populateDefaultLeadsTable();
+            createDefaultCharts();
+        }
+
+        // Helper functions
+        function getStatusColor(status) {
+            const statusColors = {
+                'Takip Edilecek': 'warning',
+                'Ulaşılamıyor': 'secondary',
+                'Olumsuz': 'danger',
+                'Olumlu': 'success',
+                'Tekrar Aranacak': 'info'
+            };
+            return statusColors[status] || 'primary';
+        }
+
+        function formatDate(date) {
+            return date.toLocaleDateString('tr-TR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        }
+
+        function truncateText(text, maxLength) {
+            if (!text) return '-';
+            if (text.length <= maxLength) return text;
+            return text.substring(0, maxLength) + '...';
+        }
+
+        // Data Management Functions
+        async function importExcelData() {
+            const fileInput = document.getElementById('excelFileInput');
+            await handleImport(fileInput, 'Dosya');
+        }
+
+        async function importVisitsData() {
+            const fileInput = document.getElementById('visitsFileInput');
+            await handleImport(fileInput, 'Ziyaret Verisi');
+        }
+
+        async function importOfferData() {
+            const fileInput = document.getElementById('offerFileInput');
+            await handleImport(fileInput, 'Teklif Verisi', '/api/v1/offers/import');
+        }
+
+        async function handleImport(fileInput, typeName, endpoint = '/api/v1/data/import') {
+            const statusDiv = document.getElementById('importStatus');
+
+            if (!fileInput.files || fileInput.files.length === 0) {
+                statusDiv.innerHTML = `<div class="alert alert-warning">Lütfen bir ${typeName} dosyası seçin.</div>`;
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+            // We can append a type if we want backend to distinguish, but typically parser handles it
+            // formData.append('import_type', typeName === 'Ziyaret Verisi' ? 'visits' : 'leads');
+
+            statusDiv.innerHTML = `<div class="alert alert-info"><i class="fas fa-spinner fa-spin me-2"></i>${typeName} yükleniyor...</div>`;
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    statusDiv.innerHTML = `<div class="alert alert-success"><i class="fas fa-check me-2"></i>${result.message || typeName + ' başarıyla yüklendi!'}</div>`;
+                    // Refresh the dashboard
+                    setTimeout(() => {
+                        location.reload();
+                    }, 2000);
+                } else {
+                    statusDiv.innerHTML = `<div class="alert alert-danger"><i class="fas fa-exclamation-triangle me-2"></i>${result.error || 'Dosya yüklenirken hata oluştu.'}</div>`;
+                }
+            } catch (error) {
+                console.error('Import error:', error);
+                statusDiv.innerHTML = '<div class="alert alert-danger"><i class="fas fa-exclamation-triangle me-2"></i>Dosya yüklenirken hata oluştu.</div>';
+            }
+        }
+
+        async function refreshData() {
+            try {
+                const response = await fetch('/api/v1/leads');
+                const result = await response.json();
+
+                if (result.success && result.data) {
+                    document.getElementById('currentDataCount').textContent = result.data.length;
+                    loadDashboardData(); // Refresh dashboard
+                }
+            } catch (error) {
+                console.error('Refresh error:', error);
+            }
+        }
+
+        async function loadSampleData() {
+            const statusDiv = document.getElementById('importStatus');
+            statusDiv.innerHTML = '<div class="alert alert-info"><i class="fas fa-spinner fa-spin me-2"></i>Örnek veriler yükleniyor...</div>';
+
+            try {
+                const response = await fetch('/api/v1/data/load-real-sample', {
+                    method: 'POST'
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    statusDiv.innerHTML = '<div class="alert alert-success"><i class="fas fa-check me-2"></i>Örnek veriler yüklendi!</div>';
+                    setTimeout(() => {
+                        location.reload();
+                    }, 2000);
+                } else {
+                    statusDiv.innerHTML = `<div class="alert alert-danger">${result.error}</div>`;
+                }
+            } catch (error) {
+                console.error('Sample data error:', error);
+                statusDiv.innerHTML = '<div class="alert alert-danger">Örnek veriler yüklenirken hata oluştu.</div>';
+            }
+        }
+
+        function confirmDeleteAllData() {
+            if (confirm('UYARI: Bu işlem tüm lead verilerini silecek ve geri alınamaz! Devam etmek istediğinizden emin misiniz?')) {
+                if (confirm('Son kez soruyorum: Tüm verileri silmek istediğinizden emin misiniz?')) {
+                    deleteAllData();
+                }
+            }
+        }
+
+        async function deleteAllData() {
+            const statusDiv = document.getElementById('deleteStatus');
+            statusDiv.innerHTML = '<div class="alert alert-warning"><i class="fas fa-spinner fa-spin me-2"></i>Veriler siliniyor...</div>';
+
+            try {
+                const response = await fetch('/api/v1/leads', {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    statusDiv.innerHTML = '<div class="alert alert-success"><i class="fas fa-check me-2"></i>Tüm veriler silindi!</div>';
+
+                    // Refresh the page after deletion
+                    setTimeout(() => {
+                        location.reload();
+                    }, 2000);
+                } else {
+                    statusDiv.innerHTML = `<div class="alert alert-danger"><i class="fas fa-exclamation-triangle me-2"></i>${result.error || 'Veriler silinirken hata oluştu.'}</div>`;
+                }
+
+            } catch (error) {
+                console.error('Delete error:', error);
+                statusDiv.innerHTML = '<div class="alert alert-danger"><i class="fas fa-exclamation-triangle me-2"></i>Veriler silinirken hata oluştu.</div>';
+            }
+        }
+
+        // Update current data count on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            refreshData();
+        });
+
+        // Export Dashboard to Excel with High Quality Graphics
+        async function exportDashboardToExcel() {
+            const btn = document.getElementById('exportDashboardToExcelBtn');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Hazırlanıyor...';
+            btn.disabled = true;
+
+            try {
+                // Create a new workbook
+                const workbook = new ExcelJS.Workbook();
+                workbook.creator = 'LeadTrackerPro';
+                workbook.lastModifiedBy = 'LeadTrackerPro';
+                workbook.created = new Date();
+                workbook.modified = new Date();
+
+                // 1. Dashboard Overview Sheet
+                const summarySheet = workbook.addWorksheet('Dashboard Özet');
+
+                // Add Title and Info
+                summarySheet.mergeCells('A1:E1');
+                const titleCell = summarySheet.getCell('A1');
+                titleCell.value = 'LeadTrackerPro Dashboard Raporu';
+                titleCell.font = { name: 'Arial', family: 2, size: 16, bold: true };
+                titleCell.alignment = { vertical: 'middle', horizontal: 'center' };
+
+                summarySheet.mergeCells('A2:E2');
+                const dateCell = summarySheet.getCell('A2');
+                dateCell.value = `Rapor Tarihi: ${new Date().toLocaleDateString('tr-TR')} ${new Date().toLocaleTimeString('tr-TR')}`;
+                dateCell.font = { name: 'Arial', size: 10, italic: true };
+                dateCell.alignment = { horizontal: 'center' };
+
+                // Add Metrics
+                summarySheet.addRow(['']);
+
+                const headerRow = summarySheet.addRow(['Metrik', 'Değer']);
+                headerRow.font = { bold: true };
+                headerRow.eachCell((cell) => {
+                    cell.fill = {
+                        type: 'pattern',
+                        pattern: 'solid',
+                        fgColor: { argb: 'FFE0E0E0' }
+                    };
+                    cell.border = { bottom: { style: 'thin' } };
+                });
+
+                summarySheet.addRow(['Satış Personeli', document.getElementById('totalPersonnel').textContent]);
+                summarySheet.addRow(['Toplam Lead', document.getElementById('totalLeadsByStatus').textContent]);
+
+                summarySheet.getColumn(1).width = 25;
+                summarySheet.getColumn(2).width = 20;
+
+                // --- Add Charts as Images ---
+                // We add them to the same sheet or a new one. Let's add underneath.
+                summarySheet.addRow(['']);
+                summarySheet.addRow(['']);
+                const chartHeader = summarySheet.addRow(['Grafikler']);
+                chartHeader.font = { size: 14, bold: true, color: { argb: 'FF007bff' } };
+
+                // Capture Area Chart (Monthly Distribution)
+                const areaCanvas = document.getElementById('myAreaChart');
+                if (areaCanvas) {
+                    const areaBase64 = areaCanvas.toDataURL('image/png', 1.0);
+                    const areaImageId = workbook.addImage({
+                        base64: areaBase64,
+                        extension: 'png',
+                    });
+                    // Add image to sheet
+                    summarySheet.addImage(areaImageId, {
+                        tl: { col: 0, row: 10 }, // Top-left corner
+                        ext: { width: 500, height: 300 }
+                    });
+                }
+
+                // Capture Bar Chart (Personnel Performance)
+                const barCanvas = document.getElementById('myBarChart');
+                if (barCanvas) {
+                    const barBase64 = barCanvas.toDataURL('image/png', 1.0);
+                    const barImageId = workbook.addImage({
+                        base64: barBase64,
+                        extension: 'png',
+                    });
+                    // Add image next to the first one or below
+                    summarySheet.addImage(barImageId, {
+                        tl: { col: 5, row: 10 }, // Offset column
+                        ext: { width: 500, height: 300 }
+                    });
+                }
+
+                // 2. Sales Personnel Sheet
+                if (dashboardData.personnelData && dashboardData.personnelData.length > 0) {
+                    const personnelSheet = workbook.addWorksheet('Satış Personeli');
+                    const keys = Object.keys(dashboardData.personnelData[0] || {});
+                    const headers = keys.map(k => k.toUpperCase().replace(/_/g, ' '));
+
+                    const headerRow = personnelSheet.addRow(headers);
+                    headerRow.font = { bold: true, color: { argb: 'FFFFFFFF' } };
+                    headerRow.eachCell(cell => {
+                        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0d6efd' } };
+                    });
+
+                    dashboardData.personnelData.forEach(person => {
+                        personnelSheet.addRow(keys.map(k => person[k] || ''));
+                    });
+
+                    personnelSheet.columns.forEach(column => { column.width = 20; });
+                }
+
+                // 3. Leads Data Sheet
+                if (leadsData && leadsData.length > 0) {
+                    const leadsSheet = workbook.addWorksheet('Lead Verileri');
+                    const keys = Object.keys(leadsData[0] || {});
+
+                    // Filter keys if needed, or include all
+                    const headers = keys.map(k => k.toUpperCase().replace(/_/g, ' '));
+
+                    const headerRow = leadsSheet.addRow(headers);
+                    headerRow.font = { bold: true };
+                    headerRow.eachCell(cell => {
+                        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFffc107' } }; // Warning color ish
+                    });
+
+                    leadsData.forEach(lead => {
+                        const rowValues = keys.map(k => {
+                            let val = lead[k];
+                            // Clean up dates or types if needed
+                            return val || '';
+                        });
+                        leadsSheet.addRow(rowValues);
+                    });
+                    leadsSheet.columns.forEach(column => { column.width = 18; });
+                }
+
+                // Generate file
+                const buffer = await workbook.xlsx.writeBuffer();
+                const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                const timestamp = new Date().toISOString().split('T')[0];
+                saveAs(blob, `LeadTrackerPro_Dashboard_${timestamp}.xlsx`);
+
+            } catch (error) {
+                console.error('Excel Export Error:', error);
+                alert('Excel oluşturulurken bir hata oluştu: ' + error.message);
+            } finally {
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+            }
+        }
+
+        // Export Dashboard to PDF with High Quality Graphics using html2canvas
+        async function exportDashboardToPDF() {
+            const btn = document.getElementById('exportDashboardToPdfBtn');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Hazırlanıyor...';
+            btn.disabled = true;
+
+            try {
+                const { jsPDF } = window.jspdf;
+                // Create PDF in Landscape
+                const doc = new jsPDF('l', 'mm', 'a4');
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+                let yPos = 15;
+
+                // Helper for Turkish chars
+                const turkishToAscii = (text) => {
+                    if (!text) return text;
+                    const map = {
+                        'ç': 'c', 'Ç': 'C', 'ğ': 'g', 'Ğ': 'G', 'ı': 'i', 'İ': 'I',
+                        'ö': 'o', 'Ö': 'O', 'ş': 's', 'Ş': 'S', 'ü': 'u', 'Ü': 'U'
+                    };
+                    return String(text).replace(/[çÇğĞıİöÖşŞüÜ]/g, match => map[match] || match);
+                };
+
+                // Title
+                doc.setFontSize(20);
+                doc.setTextColor(40, 40, 40);
+                doc.text('LeadTrackerPro Dashboard Raporu', 15, yPos);
+
+                yPos += 8;
+                doc.setFontSize(10);
+                doc.setTextColor(100, 100, 100);
+                doc.text(`Rapor Tarihi: ${new Date().toLocaleDateString('tr-TR')}`, 15, yPos);
+
+                // --- Overview Cards ---
+                yPos += 15;
+                doc.setFontSize(14);
+                doc.setTextColor(0, 0, 0);
+                doc.text(turkishToAscii('Genel Bakış'), 15, yPos);
+                yPos += 8;
+                doc.setFontSize(11);
+
+                doc.text(turkishToAscii(`Satış Personeli: ${document.getElementById('totalPersonnel').textContent}`), 15, yPos);
+                doc.text(`Toplam Lead: ${document.getElementById('totalLeadsByStatus').textContent}`, 80, yPos);
+
+                // --- Charts High Quality Capture ---
+                yPos += 15;
+                doc.text(turkishToAscii('Grafikler'), 15, yPos);
+                yPos += 5;
+
+                // We will capture the chart cards using html2canvas for high fidelity
+                const chartOptions = {
+                    scale: 3, // High scale for quality
+                    useCORS: true,
+                    backgroundColor: '#ffffff'
+                };
+
+                const areaCard = document.getElementById('areaChartCard');
+                const barCard = document.getElementById('barChartCard');
+
+                if (areaCard && barCard) {
+                    // Capture Area Chart
+                    const canvas1 = await html2canvas(areaCard, chartOptions);
+                    const imgData1 = canvas1.toDataURL('image/png');
+
+                    // Add Area Chart
+                    const imgWidth = (pageWidth - 30) / 2 - 5; // Half page width minus margins
+                    const imgHeight = (canvas1.height * imgWidth) / canvas1.width;
+
+                    doc.addImage(imgData1, 'PNG', 15, yPos, imgWidth, imgHeight);
+
+                    // Capture Bar Chart
+                    const canvas2 = await html2canvas(barCard, chartOptions);
+                    const imgData2 = canvas2.toDataURL('image/png');
+
+                    // Add Bar Chart next to it
+                    doc.addImage(imgData2, 'PNG', 20 + imgWidth, yPos, imgWidth, imgHeight);
+
+                    yPos += imgHeight + 15;
+                }
+
+                // --- Data Tables ---
+                // If yPos is too low, add page
+                if (yPos > pageHeight - 50) {
+                    doc.addPage();
+                    yPos = 15;
+                }
+
+                // Personnel Table
+                if (dashboardData.personnelData && dashboardData.personnelData.length > 0) {
+                    doc.setFontSize(13);
+                    doc.setTextColor(0, 123, 255);
+                    doc.text(turkishToAscii('Satış Ekibi Performansı'), 15, yPos);
+
+                    const personnelTableData = [];
+                    const keys = Object.keys(dashboardData.personnelData[0] || {});
+                    personnelTableData.push(keys.map(k => turkishToAscii(k)));
+
+                    dashboardData.personnelData.slice(0, 50).forEach(person => {
+                        const row = keys.map(k => turkishToAscii(person[k] || ''));
+                        personnelTableData.push(row);
+                    });
+
+                    doc.autoTable({
+                        startY: yPos + 5,
+                        head: [personnelTableData[0]],
+                        body: personnelTableData.slice(1),
+                        theme: 'grid',
+                        styles: { fontSize: 8, cellPadding: 2, overflow: 'linebreak' },
+                        headStyles: { fillColor: [0, 123, 255] },
+                        margin: { left: 15, right: 15 }
+                    });
+
+                    yPos = doc.lastAutoTable.finalY + 15;
+                }
+
+                // Save PDF
+                const timestamp = new Date().toISOString().split('T')[0];
+                doc.save(`Dashboard_Raporu_${timestamp}.pdf`);
+
+            } catch (error) {
+                console.error('PDF Export Error:', error);
+                alert('PDF oluşturulurken bir hata oluştu: ' + error.message);
+            } finally {
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+
+</html>

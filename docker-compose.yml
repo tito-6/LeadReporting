@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: leadtrackerpro
+    restart: unless-stopped
+    ports:
+      - "8083:8083"
+    environment:
+      - PORT=8083
+      - DATA_DIR=/app/data
+    volumes:
+      # Persist data directory
+      - ./data:/app/data

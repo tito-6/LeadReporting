@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Expenses - LeadTrackerPro</title>
+    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+    <link href="/static/css/styles.css" rel="stylesheet" />
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+    <style>
+        .form-label {
+            font-weight: 600
+        }
+    </style>
+</head>
+
+<body class="sb-nav-fixed">
+    <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+        <a class="navbar-brand ps-3" href="/">LeadTrackerPro</a>
+        <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle"><i
+                class="fas fa-bars"></i></button>
+    </nav>
+    <div id="layoutSidenav">
+        <div id="layoutSidenav_nav">
+            <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                <div class="sb-sidenav-menu">
+                    <div class="nav">
+                        <div class="sb-sidenav-menu-heading">Core</div>
+                        <a class="nav-link" href="/">
+                            <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                            Dashboard
+                        </a>
+                        <div class="sb-sidenav-menu-heading">Pages</div>
+                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse"
+                            data-bs-target="#collapseReports" aria-expanded="false" aria-controls="collapseReports">
+                            <div class="sb-nav-link-icon"><i class="fas fa-file-alt"></i></div>
+                            Reports
+                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                        </a>
+                        <div class="collapse" id="collapseReports" aria-labelledby="headingReports"
+                            data-bs-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="/monthly-reports">Monthly Reports</a>
+                                <a class="nav-link" href="/reports">Sales Reports</a>
+                                <a class="nav-link" href="/campaign-analytics">Campaign Analytics</a>
+                                <a class="nav-link" href="/campaign-volume">Campaign Volume</a>
+                                <a class="nav-link" href="/negative-reason-report">Dönüş Olumsuzluk Nedeni Analizi</a>
+                                <a class="nav-link" href="/purchase-purpose-report">Kullanım Amacı Talepleri Analizi</a>
+                            </nav>
+                        </div>
+                        <a class="nav-link active" href="/expenses">
+                            <div class="sb-nav-link-icon"><i class="fas fa-dollar-sign"></i></div>
+                            Expenses
+                        </a>
+                    </div>
+                </div>
+                <div class="sb-sidenav-footer">
+                    <div class="small">Logged in as:</div>LeadTrackerPro
+                </div>
+            </nav>
+        </div>
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">Lead Expenses</h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item"><a href="/">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Expenses</li>
+                    </ol>
+
+                    <!-- Add Expense Form -->
+                    <div class="card mb-4">
+                        <div class="card-header"><i class="fas fa-plus me-1"></i>Yeni Gider Ekle</div>
+                        <div class="card-body">
+                            <form id="expenseForm" onsubmit="return false;">
+                            <div class="row g-3 align-items-end">
+                                <div class="col-md-2">
+                                    <label class="form-label">Tutar (TL)</label>
+                                    <input type="number" min="0" step="0.01" class="form-control" id="expAmount"
+                                        placeholder="0.00" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">Başlangıç <span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="expStartDate" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">Bitiş <span class="text-danger">*</span></label>
+                                    <input type="date" class="form-control" id="expEndDate" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">Platform <span class="text-danger">*</span></label>
+                                    <select id="expPlatform" class="form-select" required>
+                                        <option value="">Seçiniz</option>
+                                        <option>Meta</option>
+                                        <option>Google</option>
+                                        <option>Sahibinden</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">Proje <span class="text-danger">*</span></label>
+                                    <select id="expProject" class="form-select" required></select>
+                                </div>
+                                <div class="col-md-2 d-grid">
+                                    <div class="btn-group">
+                                        <button type="submit" class="btn btn-primary" id="btnAddExpense"><i
+                                                class="fas fa-save me-1"></i>Ekle</button>
+                                        <button type="button" class="btn btn-secondary" id="btnCancel" onclick="cancelEdit()"
+                                            style="display:none;"><i class="fas fa-times"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col"><input type="text" id="expNotes" class="form-control"
+                                        placeholder="Not (opsiyonel)"></div>
+                            </div>
+                            </form>
+                            <div id="expStatus" class="mt-3"></div>
+                        </div>
+                    </div>
+
+                    <!-- Filters + Summary -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <label class="form-label">Başlangıç Ayı</label>
+                            <input type="month" class="form-control" id="fltFrom">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Bitiş Ayı</label>
+                            <input type="month" class="form-control" id="fltTo">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Platform</label>
+                            <select id="fltPlatform" class="form-select">
+                                <option value="">Tümü</option>
+                                <option>Meta</option>
+                                <option>Google</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Proje</label>
+                            <select id="fltProject" class="form-select"></select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-xl-4 col-md-6">
+                            <div class="card bg-primary text-white mb-4">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <div class="h4 mb-0" id="sumTotal">-</div>
+                                            <div>Toplam Gider</div>
+                                        </div>
+                                        <div><i class="fas fa-wallet fa-2x"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-8 col-md-6">
+                            <div class="card mb-4">
+                                <div class="card-header"><i class="fas fa-chart-bar me-1"></i>Aylık Giderler</div>
+                                <div class="card-body"><canvas id="chartMonthly" height="60"></canvas></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expenses Table -->
+                    <div class="card mb-4">
+                        <div class="card-header"><i class="fas fa-table me-1"></i>Reklam Gider Listesi</div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table id="tblExpenses" class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Ay</th>
+                                            <th>Platform</th>
+                                            <th>Proje</th>
+                                            <th>Tutar (TL)</th>
+                                            <th>Not</th>
+                                            <th>Oluşturma</th>
+                                            <th>İşlemler</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Platform Spending Analysis -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-chart-line me-1"></i>
+                            Platform Harcama Analizi (Cost Per Lead)
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table id="projectSpendingTable" class="table table-striped table-bordered"
+                                    style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            <th>Proje Adı</th>
+                                            <th colspan="2">Google Ads</th>
+                                            <th colspan="2">Meta (Facebook/Instagram)</th>
+                                            <th>Toplam Lead</th>
+                                        </tr>
+                                        <tr>
+                                            <th></th>
+                                            <th>Toplam Harcama (₺)</th>
+                                            <th>Lead Başına Maliyet (₺)</th>
+                                            <th>Toplam Harcama (₺)</th>
+                                            <th>Lead Başına Maliyet (₺)</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="projectSpendingTableBody">
+                                        <tr>
+                                            <td><strong>Model Sanayi Merkezi 1. Etap</strong></td>
+                                            <td>30,500.00</td>
+                                            <td id="modelSanayiGoogleCPL">232.82</td>
+                                            <td>82,063.63</td>
+                                            <td id="modelSanayiMetaCPL">626.30</td>
+                                            <td id="modelSanayiTotalLeads"><strong>131</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Model Kuyum Merkezi</strong></td>
+                                            <td>5,760.00</td>
+                                            <td id="modelKuyumGoogleCPL">85.97</td>
+                                            <td>31,992.84</td>
+                                            <td id="modelKuyumMetaCPL">477.51</td>
+                                            <td id="modelKuyumTotalLeads"><strong>67</strong></td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr style="font-weight: bold; background-color: #f0f0f0;">
+                                            <td>Toplam</td>
+                                            <td>36,260.00</td>
+                                            <td>—</td>
+                                            <td>114,056.47</td>
+                                            <td>—</td>
+                                            <td id="grandTotal"><strong>198</strong></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                            <div class="mt-3">
+                                <small class="text-muted">
+                                    <strong>Not:</strong> Toplam Harcama sütunundaki rakamlar TL cinsinden olup, önceden
+                                    belirtilen kampanya bütçeleridir.
+                                    Lead Başına Maliyet = Toplam Harcama / Toplam Lead
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <footer class="py-4 bg-light mt-auto">
+                <div class="container-fluid px-4">
+                    <div class="d-flex align-items-center justify-content-between small">
+                        <div class="text-muted">LeadTrackerPro</div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        let dt;
+        let monthlyChart;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            setDefaultMonths();
+            await populateProjects();
+            await refreshExpenses();
+            document.getElementById('expenseForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                addExpense();
+            });
+            ['fltFrom', 'fltTo', 'fltPlatform', 'fltProject'].forEach(id => document.getElementById(id).addEventListener('change', refreshExpenses));
+        });
+
+        function setDefaultMonths() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = (now.getMonth() + 1).toString().padStart(2, '0');
+            const d = now.getDate().toString().padStart(2, '0');
+            
+            // Set default start date to today
+            document.getElementById('expStartDate').value = `${y}-${m}-${d}`;
+            document.getElementById('expEndDate').value = `${y}-${m}-${d}`;
+        }
+
+        async function populateProjects() {
+            try {
+                const res = await fetch('/api/v1/filters/options');
+                if (!res.ok) return;
+                const json = await res.json();
+                const projects = (json.data && json.data.projects) || [];
+                const projSelects = [document.getElementById('expProject'), document.getElementById('fltProject')];
+                projSelects.forEach(sel => { sel.innerHTML = ''; if (sel.id === 'fltProject') { sel.insertAdjacentHTML('beforeend', '<option value="">Tümü</option>'); } });
+                projects.forEach(p => { projSelects.forEach(sel => sel.insertAdjacentHTML('beforeend', `<option>${p}</option>`)); });
+            } catch (e) { /* ignore */ }
+        }
+
+        async function addExpense() {
+            const amount = parseFloat(document.getElementById('expAmount').value || '0');
+            const startDate = document.getElementById('expStartDate').value;
+            const endDate = document.getElementById('expEndDate').value;
+            const platform = document.getElementById('expPlatform').value;
+            const project = document.getElementById('expProject').value;
+            const notes = document.getElementById('expNotes').value;
+            const status = document.getElementById('expStatus');
+            status.innerHTML = '';
+            
+            if (!(amount > 0) || !startDate || !endDate || !platform || !project) {
+                status.innerHTML = '<div class="alert alert-warning">Lütfen tutar, başlangıç-bitiş tarihi, platform ve proje alanlarını doldurun.</div>';
+                return;
+            }
+            
+            // Derive month from start date for backward compatibility
+            const month = startDate.substring(0, 7); // YYYY-MM
+            
+            try {
+                const payload = { 
+                    amount_tl: amount, 
+                    month: month,
+                    start_date: startDate,
+                    end_date: endDate,
+                    platform, 
+                    project, 
+                    notes 
+                };
+                let res;
+
+                if (editingExpenseId) {
+                    // Update existing expense
+                    res = await fetch('/api/v1/expenses?id=' + editingExpenseId, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                } else {
+                    // Create new expense
+                    res = await fetch('/api/v1/expenses', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                }
+
+                const json = await res.json();
+                if (json.success) {
+                    status.innerHTML = `<div class="alert alert-success">${editingExpenseId ? 'Gider güncellendi' : 'Gider kaydedildi'}.</div>`;
+                    cancelEdit();
+                    await refreshExpenses();
+                } else {
+                    status.innerHTML = `<div class="alert alert-danger">${json.error || 'İşlem başarısız'}</div>`;
+                }
+            } catch (e) {
+                status.innerHTML = '<div class="alert alert-danger">Sunucu hatası.</div>';
+            }
+        }
+
+        async function refreshExpenses() {
+            const q = new URLSearchParams();
+            const from = document.getElementById('fltFrom').value; if (from) q.set('month_from', from);
+            const to = document.getElementById('fltTo').value; if (to) q.set('month_to', to);
+            const platform = document.getElementById('fltPlatform').value; if (platform) q.set('platform', platform);
+            const project = document.getElementById('fltProject').value; if (project) q.set('project', project);
+
+            console.log('Fetching expenses with filters:', q.toString());
+
+            // list
+            const res = await fetch('/api/v1/expenses?' + q.toString());
+            const listResp = await res.json();
+            console.log('API Response:', listResp);
+
+            const expenses = (listResp.data && listResp.data.expenses) || [];
+            const total = (listResp.data && listResp.data.total) || 0;
+
+            // Store expenses globally for edit function
+            allExpenses = expenses;
+
+            console.log('Expenses:', expenses, 'Total:', total);
+
+            document.getElementById('sumTotal').textContent = formatTL(total);
+            renderTable(expenses);
+
+            // summary for chart
+            const sumRes = await fetch('/api/v1/expenses/summary?' + q.toString());
+            const sumJson = await sumRes.json();
+            const byMonth = (sumJson.data && sumJson.data.by_month) || {};
+            renderMonthlyChart(byMonth);
+        }
+
+        function renderTable(expenses) {
+            const tbody = document.querySelector('#tblExpenses tbody');
+            tbody.innerHTML = '';
+
+            console.log('Rendering table with', expenses.length, 'expenses');
+
+            if (!expenses || expenses.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center">Henüz gider kaydı yok</td></tr>';
+                if (window.expDT) {
+                    window.expDT.destroy();
+                    window.expDT = null;
+                }
+                return;
+            }
+
+            expenses.forEach(e => {
+                const tr = document.createElement('tr');
+                const dateRange = e.start_date && e.end_date ? `${e.start_date} / ${e.end_date}` : e.month;
+                tr.innerHTML = `<td>${e.id}</td><td>${dateRange}</td><td>${e.platform}</td><td>${e.project}</td><td>${formatTL(e.amount_tl)}</td><td>${e.notes || ''}</td><td>${formatDateTime(e.created_at)}</td>
+            <td>
+                <button class="btn btn-sm btn-warning" onclick="editExpense('${e.id}')"><i class="fas fa-edit"></i></button>
+                <button class="btn btn-sm btn-danger" onclick="deleteExpense('${e.id}')"><i class="fas fa-trash"></i></button>
+            </td>`;
+                tbody.appendChild(tr);
+            });
+
+            // Destroy existing DataTable if it exists
+            if (window.expDT) {
+                window.expDT.destroy();
+            }
+
+            // Small delay to ensure DOM is updated
+            setTimeout(() => {
+                window.expDT = new simpleDatatables.DataTable('#tblExpenses', {
+                    perPage: 10,
+                    perPageSelect: [10, 25, 50, 100]
+                });
+            }, 100);
+        }
+
+        function renderMonthlyChart(byMonth) {
+            const labels = Object.keys(byMonth).sort();
+            const data = labels.map(k => byMonth[k]);
+            const ctx = document.getElementById('chartMonthly');
+            if (monthlyChart) { monthlyChart.destroy(); }
+            monthlyChart = new Chart(ctx, { type: 'bar', data: { labels, datasets: [{ label: 'TL', data, backgroundColor: 'rgba(54,162,235,0.7)' }] }, options: { responsive: true, scales: { y: { beginAtZero: true } } } });
+        }
+
+        function formatTL(v) { return new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY' }).format(v || 0); }
+        function formatDateTime(s) { if (!s) return ''; try { const d = new Date(s); return d.toLocaleString('tr-TR'); } catch { return s; } }
+
+        let editingExpenseId = null;
+        let allExpenses = [];
+
+        async function editExpense(id) {
+            const expense = allExpenses.find(e => e.id === id);
+            if (!expense) return;
+
+            editingExpenseId = id;
+            document.getElementById('expAmount').value = expense.amount_tl;
+            document.getElementById('expStartDate').value = expense.start_date || expense.month + '-01';
+            document.getElementById('expEndDate').value = expense.end_date || expense.month + '-31';
+            document.getElementById('expPlatform').value = expense.platform;
+            document.getElementById('expProject').value = expense.project;
+            document.getElementById('expNotes').value = expense.notes || '';
+
+            document.getElementById('btnAddExpense').innerHTML = '<i class="fas fa-save me-1"></i>Güncelle';
+            document.getElementById('btnAddExpense').classList.remove('btn-primary');
+            document.getElementById('btnAddExpense').classList.add('btn-warning');
+            document.getElementById('btnCancel').style.display = 'block';
+
+            window.scrollTo(0, 0);
+        }
+
+        function cancelEdit() {
+            editingExpenseId = null;
+            document.getElementById('expAmount').value = '';
+            document.getElementById('expStartDate').value = '';
+            document.getElementById('expEndDate').value = '';
+            document.getElementById('expPlatform').value = '';
+            document.getElementById('expProject').value = '';
+            document.getElementById('expNotes').value = '';
+            document.getElementById('btnAddExpense').innerHTML = '<i class="fas fa-save me-1"></i>Ekle';
+            document.getElementById('btnAddExpense').classList.remove('btn-warning');
+            document.getElementById('btnAddExpense').classList.add('btn-primary');
+            document.getElementById('btnCancel').style.display = 'none';
+            setDefaultMonths();
+        }
+
+        async function deleteExpense(id) {
+            if (!confirm('Bu gideri silmek istediğinizden emin misiniz?')) return;
+
+            try {
+                const res = await fetch('/api/v1/expenses?id=' + id, { method: 'DELETE' });
+                const json = await res.json();
+                if (json.success) {
+                    await refreshExpenses();
+                    if (editingExpenseId === id) {
+                        cancelEdit();
+                    }
+                } else {
+                    alert('Silme başarısız: ' + (json.error || 'Bilinmeyen hata'));
+                }
+            } catch (e) {
+                alert('Sunucu hatası');
+            }
+        }
+    </script>
+    <script src="/static/js/scripts.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,121 @@
+{
+  "CPL": {
+    "Model Kuyum Merkezi": {
+      "google_budget": "-",
+      "google_cost": "11.000",
+      "google_leads": "7",
+      "meta_budget": "-",
+      "meta_cost": "65.889",
+      "sahibinden_budget": "-"
+    },
+    "Model Sanayi Merkezi": {
+      "google_budget": "-",
+      "google_cost": "52.000",
+      "google_leads": "33",
+      "meta_cost": "42.000",
+      "sahibinden_cost": "153.280"
+    },
+    "Model Sanayii Merkezi": {
+      "google_budget": "60.000",
+      "google_cost": "52.200",
+      "google_leads": "34",
+      "meta_budget": "240.000",
+      "meta_cost": "176.435",
+      "meta_leads": "321",
+      "sahibinden_budget": "375.000",
+      "sahibinden_cost": "153.280"
+    }
+  },
+  "CPL_2026-01-01_2026-01-08": {
+    "Model Kuyum Merkezi": {
+      "google_budget": "10.000",
+      "meta_budget": "22.500",
+      "meta_cost": "17.200"
+    },
+    "Model Sanayi Merkezi": {
+      "google_budget": "22.500",
+      "meta_budget": "52.000",
+      "sahibinden_budget": "93.750",
+      "sahibinden_leads": "3"
+    }
+  },
+  "CPL_2026-01-01_2026-01-31": {
+    "Model Sanayi Merkezi": {
+      "google_budget": "22.500"
+    }
+  },
+  "LEAD_VISIBILITY_2026-01-01_2026-01-08": {
+    "27834": {
+      "hidden": "true"
+    },
+    "27878": {
+      "hidden": "true"
+    }
+  },
+  "PERF": {
+    "PERF_model kuyum_Can Uysal_VISIT": {
+      "count": "1"
+    },
+    "PERF_model kuyum_Yasemin Kaya_VISIT": {
+      "count": "1"
+    },
+    "PERF_model kuyumi_Can Uysal_VISIT": {
+      "count": "-"
+    },
+    "PERF_model kuyumi_Yasemin Kaya_Olumsuz": {
+      "count": "9"
+    },
+    "PERF_model sanayi_Can Uysal_VISIT": {
+      "count": "1"
+    },
+    "PERF_model sanayi_Duygu Salbaş_VISIT": {
+      "count": "-"
+    },
+    "PERF_model sanayi_Yasemin Kaya_VISIT": {
+      "count": "-"
+    },
+    "PERF_model sanayi_İpek Ak_VISIT": {
+      "count": "1"
+    },
+    "PERF_model sanayii_Can Uysal_VISIT": {
+      "count": "-"
+    },
+    "PERF_model sanayii_Duygu Salbaş_VISIT": {
+      "count": "-"
+    },
+    "PERF_model sanayii_Yasemin Kaya_VISIT": {
+      "count": "-"
+    },
+    "PERF_model sanayii_İpek Ak_VISIT": {
+      "count": "-"
+    }
+  },
+  "PERF_2026-01-01_2026-01-08": {
+    "PERF_model sanayi_Duygu Salbaş_Yanlış - Hatalı Bilgi": {
+      "count": ""
+    }
+  },
+  "PERF_model sanayi_\u0000\"\u00000\u0001l\u0000k\u0000 \u0000G\u0000e\u0000l\u0000i\u0000_\u0001\"\u0000_VISIT": null,
+  "PERF_model sanayi_\u0000\"\u00000\u0001p\u0000e\u0000k\u0000 \u0000A\u0000k\u0000\"\u0000_VISIT": null,
+  "PERF_model sanayi_\u0000\"\u0000C\u0000a\u0000n\u0000 \u0000U\u0000y\u0000s\u0000a\u0000l\u0000\"\u0000_VISIT": null,
+  "PERF_model sanayi_\u0000\"\u0000D\u0000u\u0000y\u0000g\u0000u\u0000 \u0000S\u0000a\u0000l\u0000b\u0000a\u0000_\u0001\"\u0000_VISIT": null,
+  "PERF_model sanayi_\u0000\"\u0000K\u0000e\u0000n\u0000d\u0000i\u0000s\u0000i\u0000 \u0000G\u0000e\u0000l\u0000d\u0000i\u0000\"\u0000_VISIT": null,
+  "PERF_model sanayi_\u0000\"\u0000Y\u0000a\u0000s\u0000e\u0000m\u0000i\u0000n\u0000 \u0000K\u0000a\u0000y\u0000a\u0000\"\u0000_VISIT": null,
+  "PERF_model sanayi_Can Uysal_VISIT": null,
+  "PERF_model sanayi_Duygu Salbaş_VISIT": null,
+  "PERF_model sanayi_Yasemin Kaya_VISIT": null,
+  "PERF_model sanayi_İpek Ak_VISIT": null,
+  "PERF_model sanayii_Can Uysal_VISIT": null,
+  "PERF_model sanayii_Duygu Salbaş_VISIT": null,
+  "PERF_model sanayii_Yasemin Kaya_VISIT": null,
+  "PERF_model sanayii_İpek Ak_VISIT": null,
+  "PERF_modelsanayimerkezi_Can Uysal_VISIT": null,
+  "PERF_modelsanayimerkezi_Duygu Salbaş_VISIT": null,
+  "PERF_modelsanayimerkezi_Yasemin Kaya_VISIT": null,
+  "PERF_modelsanayimerkezi_İpek Ak_VISIT": null,
+  "PURPOSE": {
+    "PURPOSE_model-kuyum-merkezi_RENT_Döviz_Bürosu": {
+      "count": "1"
+    }
+  }
+}

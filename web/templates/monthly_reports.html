@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Monthly Reports - LeadTrackerPro</title>
+    <link href="/static/css/styles.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js" crossorigin="anonymous"></script>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            --secondary-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            --success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --danger-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            --info-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .premium-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .premium-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .premium-header-sanayi {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 1.25rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .premium-header-kuyum {
+            background: var(--secondary-gradient);
+            color: white;
+            padding: 1.25rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .premium-table {
+            margin-bottom: 0;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .premium-table thead th {
+            background: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            padding: 1rem;
+            border-top: none;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .premium-table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+            color: #1e293b;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .premium-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .personnel-name {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .count-badge {
+            font-weight: 700;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .bg-olumlu {
+            background-color: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .bg-olumsuz {
+            background-color: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .bg-takip {
+            background-color: #fffbeb;
+            color: #92400e;
+            border: 1px solid #fef3c7;
+        }
+
+        .bg-ulasilamiyor {
+            background-color: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+
+        .bg-yanlis {
+            background-color: #fff1f2;
+            color: #9f1239;
+            border: 1px solid #ffe4e6;
+        }
+
+        .bg-total {
+            background-color: #eef2ff;
+            color: #3730a3;
+            border: 1px solid #e0e7ff;
+        }
+
+        .conversion-rate {
+            font-weight: 800;
+            color: #10b981;
+        }
+
+        .premium-footer {
+            background-color: #f8fafc;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .section-title {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: var(--primary-gradient);
+            border-radius: 10px;
+        }
+
+        .section-title-kuyum::before {
+            background: var(--secondary-gradient);
+        }
+    </style>
+</head>
+
+<body class="sb-nav-fixed">
+    <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+        <a class="navbar-brand ps-3" href="/">LeadTrackerPro</a>
+        <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i
+                class="fas fa-bars"></i></button>
+    </nav>
+    <div id="layoutSidenav">
+        <div id="layoutSidenav_nav">
+            <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                <div class="sb-sidenav-menu">
+                    <div class="nav">
+                        <div class="sb-sidenav-menu-heading">Core</div>
+                        <a class="nav-link" href="/">
+                            <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                            Dashboard
+                        </a>
+                        <div class="sb-sidenav-menu-heading">Pages</div>
+                        <a class="nav-link" href="#" data-bs-toggle="collapse" data-bs-target="#collapseReports"
+                            aria-expanded="true" aria-controls="collapseReports">
+                            <div class="sb-nav-link-icon"><i class="fas fa-file-alt"></i></div>
+                            Reports
+                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                        </a>
+                        <div class="collapse show" id="collapseReports" aria-labelledby="headingReports"
+                            data-bs-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link active" href="/monthly-reports">Monthly Reports</a>
+                                <a class="nav-link" href="/reports">Sales Reports</a>
+                                <a class="nav-link" href="/campaign-analytics">Campaign Analytics</a>
+                                <a class="nav-link" href="/campaign-volume">Campaign Volume</a>
+                                <a class="nav-link" href="/negative-reason-report">Dönüş Olumsuzluk Nedeni Analizi</a>
+                                <a class="nav-link" href="/purchase-purpose-report">Kullanım Amacı Talepleri Analizi</a>
+                            </nav>
+                        </div>
+                        <a class="nav-link" href="/expenses">
+                            <div class="sb-nav-link-icon"><i class="fas fa-dollar-sign"></i></div>
+                            Expenses
+                        </a>
+                        <div class="sb-sidenav-menu-heading">Account</div>
+                        <a class="nav-link" href="/logout">
+                            <div class="sb-nav-link-icon"><i class="fas fa-sign-out-alt"></i></div>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+                <div class="sb-sidenav-footer">
+                    <div class="small">Logged in as:</div>
+                    LeadTrackerPro
+                </div>
+            </nav>
+        </div>
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">Monthly Reports</h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item"><a href="/">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Monthly Reports</li>
+                    </ol>
+
+                    <!-- Filter Section with Date Range -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-filter me-1"></i>
+                            Select Date Range or Month
+                        </div>
+                        <div class="card-body">
+                            <div class="row align-items-center g-3">
+                                <div class="col-md-3">
+                                    <label class="form-label mb-2">
+                                        <i class="fas fa-calendar-alt me-1"></i><strong>Quick Month Selection</strong>
+                                    </label>
+                                    <div class="input-group input-group-sm">
+                                        <button class="btn btn-outline-secondary" type="button" onclick="changeMonth(-1)">
+                                            <i class="fas fa-chevron-left"></i>
+                                        </button>
+                                        <select class="form-select" id="monthSelect" onchange="applyMonthSelection()">
+                                            <option value="1">January</option>
+                                            <option value="2">February</option>
+                                            <option value="3">March</option>
+                                            <option value="4">April</option>
+                                            <option value="5">May</option>
+                                            <option value="6">June</option>
+                                            <option value="7">July</option>
+                                            <option value="8">August</option>
+                                            <option value="9">September</option>
+                                            <option value="10">October</option>
+                                            <option value="11">November</option>
+                                            <option value="12">December</option>
+                                        </select>
+                                        <select class="form-select" id="yearSelect" onchange="applyMonthSelection()" style="max-width: 100px;">
+                                            <option value="2024">2024</option>
+                                            <option value="2025">2025</option>
+                                            <option value="2026">2026</option>
+                                            <option value="2027">2027</option>
+                                        </select>
+                                        <button class="btn btn-outline-secondary" type="button" onclick="changeMonth(1)">
+                                            <i class="fas fa-chevron-right"></i>
+                                        </button>
+                                    </div>
+                                    <small class="text-muted">Navigate months easily</small>
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="dateFromPicker" class="form-label mb-1">
+                                        <small>From Date</small>
+                                    </label>
+                                    <input type="date" class="form-control form-control-sm" id="dateFromPicker">
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="dateToPicker" class="form-label mb-1">
+                                        <small>To Date</small>
+                                    </label>
+                                    <input type="date" class="form-control form-control-sm" id="dateToPicker">
+                                </div>
+                                <div class="col-md-auto">
+                                    <button class="btn btn-primary btn-sm mt-3" id="applyFilterBtn" onclick="applyDateFilter()">
+                                        <i class="fas fa-check me-1"></i>Apply Custom Range
+                                    </button>
+                                    <button class="btn btn-secondary btn-sm mt-3" id="resetFilterBtn" onclick="resetDateFilter()">
+                                        <i class="fas fa-redo me-1"></i>Reset
+                                    </button>
+                                </div>
+                                <div class="col-md-12 text-muted">
+                                    <small><strong>Quick Selection:</strong> Use month/year dropdowns and arrows to navigate. <strong>Custom Range:</strong> Select From/To dates and click "Apply Custom Range".</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Export Buttons Row -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body d-flex justify-content-center gap-3">
+                                    <button id="exportReportsToPdfBtn" class="btn btn-danger"
+                                        onclick="exportMonthlyReportsToPDF()">
+                                        <i class="fas fa-file-pdf me-1"></i>Report PDF
+                                    </button>
+                                    <button id="exportReportsToExcelBtn" class="btn btn-success"
+                                        onclick="exportMonthlyReportsToExcel()">
+                                        <i class="fas fa-file-excel me-1"></i>Report Excel
+                                    </button>
+                                    <button id="toggleEditModeBtn" class="btn btn-warning text-dark"
+                                        onclick="toggleEditMode()">
+                                        <i class="fas fa-edit me-1"></i>Tabloyu Düzenle
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Report Container for Project-Based View -->
+                    <div id="projectReportsContainer" class="mt-4">
+                        <div class="text-center p-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2">Raporlar hazırlanıyor...</p>
+                        </div>
+                    </div>
+
+                    <!-- Hidden Purchase Purpose Container for Excel Export -->
+                    <div id="purchasePurposeContent" style="display: none;"></div>
+
+                    <!-- 3. EXPENSES SECTION (Moved to bottom) -->
+
+            </main>
+            <footer class="py-4 bg-light mt-auto">
+
+
+        </div>
+        </main>
+    </div>
+    </div>
+    </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="/static/js/scripts.js"></script>
+    <script src="/static/js/monthly_reports.js?v=12"></script>
+</body>
+
+</html>

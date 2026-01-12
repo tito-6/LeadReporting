@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Filters</title>
+</head>
+<body>
+    <h1>Debug Filters</h1>
+    <button onclick="testFilterOptions()">Test Filter Options</button>
+    <button onclick="testSalesData()">Test Sales Data</button>
+    <button onclick="testFilteredData()">Test Filtered Data</button>
+    <div id="results"></div>
+
+    <script>
+        async function testFilterOptions() {
+            try {
+                const resp = await fetch('/api/v1/filters/options');
+                const data = await resp.json();
+                document.getElementById('results').innerHTML = '<h3>Filter Options:</h3><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            } catch (err) {
+                document.getElementById('results').innerHTML = '<h3>Error:</h3>' + err.message;
+            }
+        }
+
+        async function testSalesData() {
+            try {
+                const resp = await fetch('/api/sales-personel-report');
+                const data = await resp.json();
+                document.getElementById('results').innerHTML = '<h3>Sales Data (first person):</h3><pre>' + JSON.stringify(data.data.personnel[0], null, 2) + '</pre>';
+            } catch (err) {
+                document.getElementById('results').innerHTML = '<h3>Error:</h3>' + err.message;
+            }
+        }
+
+        async function testFilteredData() {
+            try {
+                const resp = await fetch('/api/sales-personel-report?lead_type=Satilik');
+                const data = await resp.json();
+                document.getElementById('results').innerHTML = '<h3>Filtered Data (Satilik only):</h3><pre>' + JSON.stringify(data.data.personnel.length + ' people', null, 2) + '</pre>';
+            } catch (err) {
+                document.getElementById('results').innerHTML = '<h3>Error:</h3>' + err.message;
+            }
+        }
+    </script>
+</body>
+</html>

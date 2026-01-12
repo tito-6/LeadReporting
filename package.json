@@ -1,0 +1,20 @@
+{
+  "name": "leadtrackerpro",
+  "version": "1.0.0",
+  "description": "Lead Tracker Pro - Campaign Analytics Platform",
+  "scripts": {
+    "start": "go run cmd/server/main.go",
+    "dev": "go run cmd/server/main.go",
+    "build": "go build -o bin/leadtrackerpro.exe cmd/server/main.go",
+    "test": "go test ./...",
+    "generate-data": "go run scripts/generate_real_data.go"
+  },
+  "keywords": [
+    "lead",
+    "tracker",
+    "analytics",
+    "crm"
+  ],
+  "author": "",
+  "license": "MIT"
+}

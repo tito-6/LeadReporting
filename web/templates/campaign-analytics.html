@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>Campaign Analytics - LeadTrackerPro</title>
+    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+    <link href="/static/css/styles.css" rel="stylesheet" />
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="sb-nav-fixed">
+    <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+        <!-- Navbar Brand-->
+        <a class="navbar-brand ps-3" href="/">LeadTrackerPro</a>
+        <!-- Sidebar Toggle-->
+        <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i
+                class="fas fa-bars"></i></button>
+        <!-- Navbar Search-->
+        <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+            <div class="input-group">
+                <input class="form-control" type="text" placeholder="Search for..." aria-label="Search for..."
+                    aria-describedby="btnNavbarSearch" />
+                <button class="btn btn-primary" id="btnNavbarSearch" type="button"><i
+                        class="fas fa-search"></i></button>
+            </div>
+        </form>
+        <!-- Navbar-->
+        <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown"
+                    aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="#!">Settings</a></li>
+                    <li><a class="dropdown-item" href="#!">Activity Log</a></li>
+                    <li>
+                        <hr class="dropdown-divider" />
+                    </li>
+                    <li><a class="dropdown-item" href="#!">Logout</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+    <div id="layoutSidenav">
+        <div id="layoutSidenav_nav">
+            <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+                <div class="sb-sidenav-menu">
+                    <div class="nav">
+                        <div class="sb-sidenav-menu-heading">Core</div>
+                        <a class="nav-link" href="/">
+                            <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                            Dashboard
+                        </a>
+                        <div class="sb-sidenav-menu-heading">Pages</div>
+                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse"
+                            data-bs-target="#collapseReports" aria-expanded="false" aria-controls="collapseReports">
+                            <div class="sb-nav-link-icon"><i class="fas fa-file-alt"></i></div>
+                            Reports
+                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                        </a>
+                        <div class="collapse" id="collapseReports" aria-labelledby="headingReports"
+                            data-bs-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="/monthly-reports">Monthly Reports</a>
+                                <a class="nav-link" href="/reports">Sales Reports</a>
+                                <a class="nav-link" href="/campaign-analytics">Campaign Analytics</a>
+                                <a class="nav-link" href="/campaign-volume">Campaign Volume</a>
+                                <a class="nav-link" href="/negative-reason-report">Dönüş Olumsuzluk Nedeni Analizi</a>
+                                <a class="nav-link" href="/purchase-purpose-report">Kullanım Amacı Talepleri Analizi</a>
+                            </nav>
+                        </div>
+                        <a class="nav-link" href="/expenses">
+                            <div class="sb-nav-link-icon"><i class="fas fa-dollar-sign"></i></div>
+                            Expenses
+                        </a>
+                    </div>
+                </div>
+                <div class="sb-sidenav-footer">
+                    <div class="small">Logged in as:</div>
+                    Start Bootstrap
+                </div>
+            </nav>
+        </div>
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-4">
+                    <h1 class="mt-4">Campaign Analytics</h1>
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item"><a href="/">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Campaign Analytics</li>
+                    </ol>
+
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            Bu sayfa platform kampanyalarınızın ve hedef kitlenizin analizini gösterir. Platform
+                            kaynakları <strong>İlk Müşteri Kaynağı</strong> kolonundan, hedef kitle bilgileri
+                            <strong>İnfo Form Geliş Yeri 2</strong> kolonundan alınır. En başarılı kampanyalar
+                            <strong>Olumlu</strong>, <strong>Takip</strong> ve <strong>Satış</strong> sonuçlarına göre
+                            değerlendirilir.
+                        </div>
+                    </div>
+
+                    <!-- Date Filter -->
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <div class="card shadow-sm border-0">
+                                <div class="card-body py-2 px-3">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-3 mb-2 mb-md-0">
+                                            <div class="d-flex align-items-center">
+                                                <label for="dateFrom" class="form-label mb-0 me-2 text-nowrap" style="min-width: 90px;">Başlangıç:</label>
+                                                <input type="date" class="form-control form-control-sm" id="dateFrom" style="max-width: 180px;">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3 mb-2 mb-md-0">
+                                            <div class="d-flex align-items-center">
+                                                <label for="dateTo" class="form-label mb-0 me-2 text-nowrap" style="min-width: 90px;">Bitiş:</label>
+                                                <input type="date" class="form-control form-control-sm" id="dateTo" style="max-width: 180px;">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 text-md-end">
+                                            <button id="applyCampaignFilters" class="btn btn-sm btn-primary me-1">
+                                                <i class="fas fa-filter me-1"></i>Filtrele
+                                            </button>
+                                            <button id="resetCampaignFilters" class="btn btn-sm btn-secondary me-1">
+                                                <i class="fas fa-undo me-1"></i>Sıfırla
+                                            </button>
+                                            <button id="exportToPdfBtn" class="btn btn-sm btn-danger me-1" onclick="exportToPDF()">
+                                                <i class="fas fa-file-pdf me-1"></i>PDF
+                                            </button>
+                                            <button id="exportToExcelBtn" class="btn btn-sm btn-success" onclick="exportToExcel()">
+                                                <i class="fas fa-file-excel me-1"></i>Excel
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Filters -->
+                    <div class="card mb-4 shadow-sm border-0">
+                        <div class="card-header bg-white border-0 py-2">
+                            <h6 class="mb-0"><i class="fas fa-sliders-h me-2"></i>Gelişmiş Filtreler</h6>
+                        </div>
+                        <div class="card-body py-2">
+                            <div class="row g-2">
+                                <div class="col-md-4">
+                                    <label for="sourceSelect" class="form-label small mb-1">Platform Kaynağı</label>
+                                    <select id="sourceSelect" class="form-select form-select-sm" multiple></select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="audienceSelect" class="form-label small mb-1">Hedef Kitle</label>
+                                    <select id="audienceSelect" class="form-select form-select-sm" multiple></select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="statusSelect" class="form-label small mb-1">Sonuç Durumu</label>
+                                    <select id="statusSelect" class="form-select form-select-sm">
+                                        <option value="">Tümü</option>
+                                        <option value="olumlu">Olumlu</option>
+                                        <option value="takip">Takip Edilecek</option>
+                                        <option value="satis">Satış Yapıldı</option>
+                                        <option value="olumsuz">Olumsuz</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                        </button>
+                                        <button id="exportToExcelBtn" class="btn btn-success" onclick="exportToExcel()">
+                                            <i class="fas fa-file-excel me-1"></i>Excel
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Campaign Performance Overview -->
+                    <div class="row">
+                        <div class="col-xl-2 col-md-6">
+                            <div class="card bg-primary text-white mb-4">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <div class="small text-white-50">Toplam Platform</div>
+                                            <div class="h3" id="totalPlatforms">-</div>
+                                        </div>
+                                        <div><i class="fas fa-globe fa-2x"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-md-6">
+                            <div class="card bg-warning text-white mb-4">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <div class="small text-white-50">Hedef Kitle Sayısı</div>
+                                            <div class="h3" id="totalAudiences">-</div>
+                                        </div>
+                                        <div><i class="fas fa-users fa-2x"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-md-6">
+                            <div class="card bg-success text-white mb-4">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <div class="small text-white-50">Başarı Oranı</div>
+                                            <div class="h3" id="successRate">-</div>
+                                        </div>
+                                        <div><i class="fas fa-chart-line fa-2x"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-md-6">
+                            <div class="card bg-info text-white mb-4">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <div class="small text-white-50">Kalite Skoru</div>
+                                            <div class="h3" id="qualityScore">-</div>
+                                        </div>
+                                        <div><i class="fas fa-star fa-2x"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-md-6">
+                            <div class="card bg-danger text-white mb-4">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <div class="small text-white-50">Toplam Lead</div>
+                                            <div class="h3" id="totalCampaignLeads">-</div>
+                                        </div>
+                                        <div><i class="fas fa-user-friends fa-2x"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Platform Performance Table -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-globe me-1"></i>
+                            Platform Performans Analizi
+                        </div>
+                        <div class="card-body">
+                            <div class="alert alert-info mb-3">
+                                <strong><i class="fas fa-info-circle me-1"></i>Metrik Açıklaması:</strong><br>
+                                <strong>Başarı Oranı:</strong> Olumlu + Satış (tam puan) + Takip + Ofis Ziyareti (düşük
+                                ağırlık) toplamının lead sayısına oranı.<br>
+                                <strong>Kalite Skoru:</strong> Sadece yüksek kaliteli sonuçların (Olumlu + Satış)
+                                yüzdesi. Lead hacminden bağımsız, kategorinin kendi içindeki başarı kalitesini gösterir.
+                            </div>
+                            <div class="table-responsive">
+                                <table id="platformPerformanceTable" class="table table-striped table-bordered"
+                                    style="width:100%">
+                                    <thead id="platformTableHeader">
+                                        <tr>
+                                            <th>Platform Kaynağı</th>
+                                            <th>Toplam Lead</th>
+                                            <th>Olumlu</th>
+                                            <th>Takip</th>
+                                            <th>Satış</th>
+                                            <th>Satış Ofisi Ziy.</th>
+                                            <th>Olumsuz</th>
+                                            <th>Başarı Oranı</th>
+                                            <th>Kalite Skoru</th>
+                                            <th>Dönüşüm Oranı</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="platformTableBody">
+                                        <!-- Data will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Target Audience Performance Table -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-users me-1"></i>
+                            Hedef Kitle Performans Analizi
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table id="audiencePerformanceTable" class="table table-striped table-bordered"
+                                    style="width:100%">
+                                    <thead id="audienceTableHeader">
+                                        <tr>
+                                            <th>Hedef Kitle</th>
+                                            <th>Platform</th>
+                                            <th>Toplam Lead</th>
+                                            <th>Olumlu</th>
+                                            <th>Takip</th>
+                                            <th>Satış</th>
+                                            <th>Satış Ofisi Ziy.</th>
+                                            <th>Olumsuz</th>
+                                            <th>Başarı Oranı</th>
+                                            <th>Kalite Skoru</th>
+                                            <th>Maliyet/Lead</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="audienceTableBody">
+                                        <!-- Data will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Campaign Charts Row -->
+                    <div class="row">
+                        <!-- Platform Distribution Chart -->
+                        <div class="col-lg-6">
+                            <div class="card mb-4">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <i class="fas fa-chart-pie me-1" id="platformChartIcon"></i>
+                                        Platform Dağılımı
+                                    </div>
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <button type="button" class="btn btn-outline-secondary active"
+                                            onclick="toggleCampaignChartType('platform', 'pie')" id="platformPieBtn">
+                                            <i class="fas fa-chart-pie"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary"
+                                            onclick="toggleCampaignChartType('platform', 'bar')" id="platformBarBtn">
+                                            <i class="fas fa-chart-bar"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container" style="height:350px; width:100%;">
+                                        <canvas id="platformChart"></canvas>
+                                    </div>
+                                </div>
+                                <div class="card-footer small text-muted">Lead dağılımı platform kaynaklarına göre</div>
+                            </div>
+                        </div>
+
+                        <!-- Success Rate Chart -->
+                        <div class="col-lg-6">
+                            <div class="card mb-4">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <i class="fas fa-chart-pie me-1" id="successChartIcon"></i>
+                                        Başarı Oranları
+                                    </div>
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <button type="button" class="btn btn-outline-secondary active"
+                                            onclick="toggleCampaignChartType('success', 'pie')" id="successPieBtn">
+                                            <i class="fas fa-chart-pie"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-outline-secondary"
+                                            onclick="toggleCampaignChartType('success', 'bar')" id="successBarBtn">
+                                            <i class="fas fa-chart-bar"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container" style="height:350px; width:100%;">
+                                        <canvas id="successChart"></canvas>
+                                    </div>
+                                </div>
+                                <div class="card-footer small text-muted">Kampanya sonuçlarının dağılımı</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Performing Campaigns -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-trophy me-1"></i>
+                            En Başarılı Kampanyalar (Hedef Kitle Bazında)
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table id="topCampaignsTable" class="table table-striped table-bordered"
+                                    style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            <th>Sıra</th>
+                                            <th>Hedef Kitle</th>
+                                            <th>Platform</th>
+                                            <th>Toplam Lead</th>
+                                            <th>Başarı Skoru</th>
+                                            <th>Satış Sayısı</th>
+                                            <th>Dönüşüm %</th>
+                                            <th>Durum</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="topCampaignsTableBody">
+                                        <!-- Data will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Campaign Trends Chart -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <i class="fas fa-chart-area me-1"></i>
+                            Kampanya Trend Analizi
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container" style="height:400px; width:100%;">
+                                <canvas id="trendsChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="card-footer small text-muted">Zaman içindeki kampanya performans trendi</div>
+                    </div>
+                </div>
+            </main>
+            <footer class="py-4 bg-light mt-auto">
+                <div class="container-fluid px-4">
+                    <div class="d-flex align-items-center justify-content-between small">
+                        <div class="text-muted">Copyright &copy; LeadTrackerPro 2023</div>
+                        <div>
+                            <a href="#">Privacy Policy</a>
+                            &middot;
+                            <a href="#">Terms &amp; Conditions</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+    <script src="/static/js/scripts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
+    <script>
+        // Campaign Analytics Script
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('Campaign Analytics page loaded');
+
+            // Check if all required elements exist
+            const requiredElements = [
+                'platformTableBody', 'audienceTableBody', 'topCampaignsTableBody',
+                'applyCampaignFilters', 'resetCampaignFilters'
+            ];
+            const missing = requiredElements.filter(id => !document.getElementById(id));
+
+            if (missing.length > 0) {
+                console.error('Missing elements:', missing);
+                return;
+            }
+
+            console.log('All elements found, initializing campaign analytics...');
+            attachCampaignFilterHandlers();
+            loadCampaignFilterOptions();
+            loadCampaignAnalyticsData();
+        });
+
+        // Global chart variables
+        let platformChart = null;
+        let successChart = null;
+        let trendsChart = null;
+        let platformChartType = 'pie';
+        let successChartType = 'pie';
+
+        // Store last data for chart re-rendering
+        let lastCampaignData = null;
+
+        async function loadCampaignAnalyticsData() {
+            try {
+                console.log('Loading campaign analytics data...');
+
+                const dateFrom = document.getElementById('dateFrom').value;
+                const dateTo = document.getElementById('dateTo').value;
+                const sources = getSelectedCampaignValues('sourceSelect', true);
+                const audiences = getSelectedCampaignValues('audienceSelect', true);
+                const status = getSelectedCampaignValues('statusSelect', false);
+
+                console.log('Campaign filter values:', { dateFrom, dateTo, sources, audiences, status });
+
+                const params = {
+                    date_from: dateFrom || undefined,
+                    date_to: dateTo || undefined,
+                    source: sources || undefined,
+                    audience: audiences || undefined,
+                    status: status || undefined,
+                };
+
+                const qs = buildCampaignQueryString(params);
+                const url = '/api/v1/campaign-analytics' + (qs ? '?' + qs : '');
+
+                console.log('Campaign Analytics API URL:', url);
+
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                console.log('Campaign Analytics API Response:', data);
+
+                if (data.success && data.data) {
+                    // Update overview cards
+                    updateCampaignOverview(data.data);
+
+                    // Populate tables
+                    populatePlatformTable(data.data.platform_performance || []);
+                    populateAudienceTable(data.data.audience_performance || []);
+                    populateTopCampaignsTable(data.data.top_campaigns || []);
+
+                    // Update charts
+                    updatePlatformChart(data.data.platform_performance || []);
+                    updateSuccessChart(data.data.success_distribution || []);
+                    updateTrendsChart(data.data.trends || []);
+
+                    // Store data for chart re-rendering
+                    lastCampaignData = data.data;
+
+                    console.log('Campaign analytics updated successfully');
+                } else {
+                    console.error('Failed to load campaign analytics:', data.error || data.message);
+                    showCampaignErrorMessage('Kampanya analizi verileri yüklenirken hata oluştu.');
+                }
+            } catch (error) {
+                console.error('Error fetching campaign analytics:', error);
+                showCampaignErrorMessage('Kampanya analizi verileri yüklenirken hata oluştu.');
+            }
+        }
+
+        async function loadCampaignFilterOptions() {
+            try {
+                console.log('Loading campaign filter options...');
+                const resp = await fetch('/api/v1/filters/options');
+                const data = await resp.json();
+                console.log('Campaign filter options response:', data);
+
+                if (data.success && data.data) {
+                    const opts = data.data;
+                    console.log('Sources:', opts.sources);
+                    console.log('Campaigns:', opts.campaigns);
+
+                    populateCampaignSelect('sourceSelect', opts.sources || [], true);
+                    populateCampaignSelect('audienceSelect', opts.campaigns || [], true);
+                }
+            } catch (err) {
+                console.error('Could not load campaign filter options', err);
+            }
+        }
+
+        function populateCampaignSelect(id, items, multiple) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.innerHTML = '';
+
+            items.forEach(it => {
+                const opt = document.createElement('option');
+                opt.value = it;
+                opt.text = it;
+                el.appendChild(opt);
+            });
+        }
+
+        function attachCampaignFilterHandlers() {
+            document.getElementById('applyCampaignFilters').addEventListener('click', function () {
+                console.log('Apply campaign filters button clicked!');
+                loadCampaignAnalyticsData();
+            });
+
+            document.getElementById('resetCampaignFilters').addEventListener('click', function () {
+                console.log('Reset campaign filters button clicked!');
+
+                // Reset date inputs
+                document.getElementById('dateFrom').value = '';
+                document.getElementById('dateTo').value = '';
+
+                // Reset all select dropdowns
+                ['sourceSelect', 'audienceSelect', 'statusSelect'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (!el) {
+                        console.log('Element not found:', id);
+                        return;
+                    }
+
+                    console.log('Resetting', id, 'current selectedIndex:', el.selectedIndex);
+
+                    // Clear all selections
+                    el.selectedIndex = -1;
+
+                    // For single selects, select the first option
+                    if (!el.multiple && el.options.length > 0) {
+                        el.selectedIndex = 0;
+                    }
+
+                    console.log('After reset', id, 'selectedIndex:', el.selectedIndex);
+                });
+
+                console.log('Calling loadCampaignAnalyticsData after reset');
+                loadCampaignAnalyticsData();
+            });
+        }
+
+        function buildCampaignQueryString(params) {
+            const esc = encodeURIComponent;
+            return Object.keys(params)
+                .filter(k => params[k] !== undefined && params[k] !== null && params[k] !== "")
+                .map(k => esc(k) + '=' + esc(params[k]))
+                .join('&');
+        }
+
+        function getSelectedCampaignValues(selectId, allowMultiple) {
+            const el = document.getElementById(selectId);
+            if (!el) {
+                console.log('Element not found:', selectId);
+                return null;
+            }
+            if (allowMultiple) {
+                const values = Array.from(el.selectedOptions).map(o => o.value).join(',');
+                console.log(selectId, 'selected values:', values);
+                return values;
+            }
+            const value = el.value || null;
+            console.log(selectId, 'selected value:', value);
+            return value;
+        }
+
+        function updateCampaignOverview(data) {
+            const overview = data.overview || {};
+
+            document.getElementById('totalPlatforms').textContent = overview.total_platforms || '0';
+            document.getElementById('totalAudiences').textContent = overview.total_audiences || '0';
+            document.getElementById('successRate').textContent =
+                (overview.success_rate ? overview.success_rate.toFixed(1) + '%' : '0%');
+            document.getElementById('qualityScore').textContent =
+                (overview.quality_score ? overview.quality_score.toFixed(1) + '%' : '0%');
+            document.getElementById('totalCampaignLeads').textContent = overview.total_leads || '0';
+        }
+
+        function populatePlatformTable(platformData) {
+            const tbody = document.getElementById('platformTableBody');
+            if (!tbody) {
+                console.error('Platform table body not found');
+                return;
+            }
+            tbody.innerHTML = '';
+
+            platformData.forEach(platform => {
+                const row = document.createElement('tr');
+                const successRate = platform.success_rate ? platform.success_rate.toFixed(1) + '%' : '0%';
+                const qualityScore = platform.quality_score ? platform.quality_score.toFixed(1) + '%' : '0%';
+                const conversionRate = platform.conversion_rate ? platform.conversion_rate.toFixed(1) + '%' : '0%';
+
+                row.innerHTML = `
+                        <td><strong>${platform.platform_name}</strong></td>
+                        <td><span class="badge bg-primary">${platform.total_leads}</span></td>
+                        <td><span class="badge bg-success">${platform.positive || 0}</span></td>
+                        <td><span class="badge bg-warning">${platform.follow_up || 0}</span></td>
+                        <td><span class="badge bg-info">${platform.sales || 0}</span></td>
+                        <td><span class="badge bg-orange" style="background:#fd7e14;color:#fff;">${platform.office_visits || 0}</span></td>
+                        <td><span class="badge bg-danger">${platform.negative || 0}</span></td>
+                        <td><strong class="text-success">${successRate}</strong></td>
+                        <td><strong class="text-info">${qualityScore}</strong></td>
+                        <td><strong class="text-primary">${conversionRate}</strong></td>
+                    `;
+                tbody.appendChild(row);
+            });
+
+            console.log('Platform table populated with', platformData.length, 'platforms');
+        }
+
+        function populateAudienceTable(audienceData) {
+            const tbody = document.getElementById('audienceTableBody');
+            if (!tbody) {
+                console.error('Audience table body not found');
+                return;
+            }
+            tbody.innerHTML = '';
+
+            audienceData.forEach(audience => {
+                const row = document.createElement('tr');
+                const successRate = audience.success_rate ? audience.success_rate.toFixed(1) + '%' : '0%';
+                const qualityScore = audience.quality_score ? audience.quality_score.toFixed(1) + '%' : '0%';
+                const costPerLead = audience.cost_per_lead ? '₺' + audience.cost_per_lead.toFixed(2) : 'N/A';
+
+                row.innerHTML = `
+                        <td><strong>${audience.audience_name}</strong></td>
+                        <td><span class="badge bg-secondary">${audience.platform_name}</span></td>
+                        <td><span class="badge bg-primary">${audience.total_leads}</span></td>
+                        <td><span class="badge bg-success">${audience.positive || 0}</span></td>
+                        <td><span class="badge bg-warning">${audience.follow_up || 0}</span></td>
+                        <td><span class="badge bg-info">${audience.sales || 0}</span></td>
+                        <td><span class="badge bg-orange" style="background:#fd7e14;color:#fff;">${audience.office_visits || 0}</span></td>
+                        <td><span class="badge bg-danger">${audience.negative || 0}</span></td>
+                        <td><strong class="text-success">${successRate}</strong></td>
+                        <td><strong class="text-info">${qualityScore}</strong></td>
+                        <td><strong class="text-primary">${costPerLead}</strong></td>
+                    `;
+                tbody.appendChild(row);
+            });
+
+            console.log('Audience table populated with', audienceData.length, 'audiences');
+        }
+
+        function populateTopCampaignsTable(topCampaigns) {
+            const tbody = document.getElementById('topCampaignsTableBody');
+            if (!tbody) {
+                console.error('Top campaigns table body not found');
+                return;
+            }
+            tbody.innerHTML = '';
+
+            topCampaigns.forEach((campaign, index) => {
+                const row = document.createElement('tr');
+                const rank = index + 1;
+                const conversionRate = campaign.conversion_rate ? campaign.conversion_rate.toFixed(1) + '%' : '0%';
+                const successScore = campaign.success_score ? campaign.success_score.toFixed(1) : '0';
+
+                let statusBadge = 'bg-success';
+                let statusText = 'Aktif';
+                if (campaign.success_score < 50) {
+                    statusBadge = 'bg-warning';
+                    statusText = 'Düşük Performans';
+                }
+                if (campaign.success_score < 25) {
+                    statusBadge = 'bg-danger';
+                    statusText = 'Optimize Et';
+                }
+
+                row.innerHTML = `
+                        <td><strong>${rank}</strong></td>
+                        <td><strong>${campaign.audience_name}</strong></td>
+                        <td><span class="badge bg-secondary">${campaign.platform_name}</span></td>
+                        <td><span class="badge bg-primary">${campaign.total_leads}</span></td>
+                        <td><strong class="text-success">${successScore}</strong></td>
+                        <td><span class="badge bg-info">${campaign.sales || 0}</span></td>
+                        <td><strong class="text-primary">${conversionRate}</strong></td>
+                        <td><span class="badge ${statusBadge}">${statusText}</span></td>
+                    `;
+                tbody.appendChild(row);
+            });
+
+            console.log('Top campaigns table populated with', topCampaigns.length, 'campaigns');
+        }
+
+        function updatePlatformChart(platformData) {
+            if (typeof Chart === 'undefined') {
+                console.log('Chart.js not loaded yet, skipping platform chart update');
+                return;
+            }
+
+            const canvas = document.getElementById("platformChart");
+            if (!canvas) {
+                console.log('Platform chart canvas not found');
+                return;
+            }
+
+            const ctx = canvas.getContext('2d');
+
+            // Destroy existing chart if it exists
+            if (platformChart) {
+                platformChart.destroy();
+            }
+
+            const labels = [];
+            const data = [];
+            const backgroundColors = [
+                '#007bff', '#dc3545', '#ffc107', '#28a745',
+                '#6f42c1', '#fd7e14', '#20c997', '#6c757d',
+                '#e83e8c'
+            ];
+
+            platformData.forEach((platform, index) => {
+                if (platform.total_leads > 0) {
+                    labels.push(platform.platform_name);
+                    data.push(platform.total_leads);
+                }
+            });
+
+            console.log('Creating platform chart with data:', { labels, data });
+
+            const chartConfig = {
+                type: platformChartType,
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: backgroundColors.slice(0, data.length),
+                        label: 'Leads'
+                    }],
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    legend: {
+                        position: platformChartType === 'pie' ? 'bottom' : 'top',
+                        display: platformChartType === 'pie'
+                    },
+                    scales: platformChartType === 'bar' ? {
+                        yAxes: [{
+                            ticks: {
+                                beginAtZero: true,
+                                fontSize: 12,
+                                fontStyle: 'bold'
+                            }
+                        }],
+                        xAxes: [{
+                            ticks: {
+                                fontSize: 11,
+                                maxRotation: 45,
+                                minRotation: 45
+                            }
+                        }]
+                    } : {},
+                    tooltips: {
+                        callbacks: {
+                            label: function (tooltipItem, data) {
+                                if (platformChartType === 'pie') {
+                                    const label = data.labels[tooltipItem.index] || '';
+                                    const value = data.datasets[0].data[tooltipItem.index];
+                                    const total = data.datasets[0].data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((value / total) * 100).toFixed(1);
+                                    return `${label}: ${value} leads (${percentage}%)`;
+                                } else {
+                                    const label = data.labels[tooltipItem.index] || '';
+                                    const value = tooltipItem.yLabel;
+                                    return `${label}: ${value} leads`;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            platformChart = new Chart(ctx, chartConfig);
+            console.log('Platform chart created successfully');
+        }
+
+        function updateSuccessChart(successData) {
+            if (typeof Chart === 'undefined') {
+                console.log('Chart.js not loaded yet, skipping success chart update');
+                return;
+            }
+
+            const canvas = document.getElementById("successChart");
+            if (!canvas) {
+                console.log('Success chart canvas not found');
+                return;
+            }
+
+            const ctx = canvas.getContext('2d');
+
+            // Destroy existing chart if it exists
+            if (successChart) {
+                successChart.destroy();
+            }
+
+            const labels = ['Olumlu', 'Takip', 'Satış', 'Satış Ofisi Ziy.', 'Olumsuz'];
+            const data = [
+                successData.positive || 0,
+                successData.follow_up || 0,
+                successData.sales || 0,
+                successData.office_visits || 0,
+                successData.negative || 0
+            ];
+            const backgroundColors = ['#28a745', '#ffc107', '#007bff', '#fd7e14', '#dc3545'];
+
+            console.log('Creating success chart with data:', { labels, data });
+
+            const chartConfig = {
+                type: successChartType,
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: backgroundColors,
+                        label: 'Results'
+                    }],
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    legend: {
+                        position: successChartType === 'pie' ? 'bottom' : 'top',
+                        display: successChartType === 'pie'
+                    },
+                    scales: successChartType === 'bar' ? {
+                        yAxes: [{
+                            ticks: {
+                                beginAtZero: true,
+                                fontSize: 12,
+                                fontStyle: 'bold'
+                            }
+                        }]
+                    } : {},
+                    tooltips: {
+                        callbacks: {
+                            label: function (tooltipItem, data) {
+                                if (successChartType === 'pie') {
+                                    const label = data.labels[tooltipItem.index] || '';
+                                    const value = data.datasets[0].data[tooltipItem.index];
+                                    const total = data.datasets[0].data.reduce((a, b) => a + b, 0);
+                                    const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : '0';
+                                    return `${label}: ${value} (${percentage}%)`;
+                                } else {
+                                    const label = data.labels[tooltipItem.index] || '';
+                                    const value = tooltipItem.yLabel;
+                                    return `${label}: ${value}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            successChart = new Chart(ctx, chartConfig);
+            console.log('Success chart created successfully');
+        }
+
+        function updateTrendsChart(trendsData) {
+            if (typeof Chart === 'undefined') {
+                console.log('Chart.js not loaded yet, skipping trends chart update');
+                return;
+            }
+
+            const canvas = document.getElementById("trendsChart");
+            if (!canvas) {
+                console.log('Trends chart canvas not found');
+                return;
+            }
+
+            const ctx = canvas.getContext('2d');
+
+            // Destroy existing chart if it exists
+            if (trendsChart) {
+                trendsChart.destroy();
+            }
+
+            const labels = [];
+            const leadsData = [];
+            const positiveData = [];
+            const followUpData = [];
+            const salesData = [];
+            const officeVisitsData = [];
+
+            trendsData.forEach(trend => {
+                labels.push(trend.date);
+                leadsData.push(trend.leads || 0);
+                positiveData.push(trend.positive || 0);
+                followUpData.push(trend.follow_up || 0);
+                salesData.push(trend.sales || 0);
+                officeVisitsData.push(trend.office_visits || 0);
+            });
+
+            console.log('Creating trends chart with data:', { labels, leadsData, positiveData, followUpData, salesData });
+
+            const chartConfig = {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Toplam Lead',
+                        data: leadsData,
+                        borderColor: '#007bff',
+                        backgroundColor: 'rgba(0, 123, 255, 0.1)',
+                        fill: true
+                    }, {
+                        label: 'Olumlu',
+                        data: positiveData,
+                        borderColor: '#28a745',
+                        backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                        fill: true
+                    }, {
+                        label: 'Takip',
+                        data: followUpData,
+                        borderColor: '#ffc107',
+                        backgroundColor: 'rgba(255, 193, 7, 0.1)',
+                        fill: true
+                    }, {
+                        label: 'Satışlar',
+                        data: salesData,
+                        borderColor: '#17a2b8',
+                        backgroundColor: 'rgba(23, 162, 184, 0.1)',
+                        fill: true
+                    }, {
+                        label: 'Satış Ofisi Ziyareti',
+                        data: officeVisitsData,
+                        borderColor: '#fd7e14',
+                        backgroundColor: 'rgba(253, 126, 20, 0.08)',
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        yAxes: [{
+                            ticks: {
+                                beginAtZero: true
+                            }
+                        }]
+                    }
+                }
+            };
+
+            trendsChart = new Chart(ctx, chartConfig);
+            console.log('Trends chart created successfully');
+        }
+
+        function toggleCampaignChartType(chartName, newType) {
+            console.log('Toggling', chartName, 'chart to', newType);
+
+            if (chartName === 'platform') {
+                platformChartType = newType;
+
+                // Update button states
+                document.getElementById('platformPieBtn').classList.toggle('active', newType === 'pie');
+                document.getElementById('platformBarBtn').classList.toggle('active', newType === 'bar');
+
+                // Update header icon
+                const icon = document.getElementById('platformChartIcon');
+                icon.className = newType === 'pie' ? 'fas fa-chart-pie me-1' : 'fas fa-chart-bar me-1';
+
+                // Re-render chart with current data
+                if (lastCampaignData && lastCampaignData.platform_performance) {
+                    updatePlatformChart(lastCampaignData.platform_performance);
+                }
+
+            } else if (chartName === 'success') {
+                successChartType = newType;
+
+                // Update button states
+                document.getElementById('successPieBtn').classList.toggle('active', newType === 'pie');
+                document.getElementById('successBarBtn').classList.toggle('active', newType === 'bar');
+
+                // Update header icon
+                const icon = document.getElementById('successChartIcon');
+                icon.className = newType === 'pie' ? 'fas fa-chart-pie me-1' : 'fas fa-chart-bar me-1';
+
+                // Re-render chart with current data
+                if (lastCampaignData && lastCampaignData.success_distribution) {
+                    updateSuccessChart(lastCampaignData.success_distribution);
+                }
+            }
+        }
+
+        function showCampaignErrorMessage(message) {
+            const tbody = document.getElementById('platformTableBody');
+            if (!tbody) {
+                console.error('Platform table body not found');
+                return;
+            }
+            tbody.innerHTML = `<tr><td colspan="8" class="text-center text-danger"><i class="fas fa-exclamation-triangle me-2"></i>${message}</td></tr>`;
+        }
+
+        // Export to Excel function
+        function exportToExcel() {
+            if (!lastCampaignData) {
+                alert('Veri yok, önce filtreleri uygulayın');
+                return;
+            }
+
+            const wb = XLSX.utils.book_new();
+
+            // Overview Sheet
+            const overviewData = [];
+            const overview = lastCampaignData.overview || {};
+            overviewData.push(['Kampanya Performans Analizi Raporu']);
+            overviewData.push(['Rapor Tarihi', new Date().toLocaleDateString('tr-TR')]);
+            overviewData.push([]);
+            overviewData.push(['Metrik', 'Değer']);
+            overviewData.push(['Toplam Platform', overview.total_platforms || 0]);
+            overviewData.push(['Hedef Kitle Sayısı', overview.total_audiences || 0]);
+            overviewData.push(['Toplam Lead', overview.total_leads || 0]);
+            overviewData.push(['Başarı Oranı', overview.success_rate ? overview.success_rate.toFixed(1) + '%' : '0%']);
+            overviewData.push(['Kalite Skoru', overview.quality_score ? overview.quality_score.toFixed(1) + '%' : '0%']);
+
+            const ws1 = XLSX.utils.aoa_to_sheet(overviewData);
+            ws1['!cols'] = [{ wch: 30 }, { wch: 18 }];
+            XLSX.utils.book_append_sheet(wb, ws1, 'Özet');
+
+            // Platform Performance Sheet
+            const platformData = [];
+            platformData.push(['Platform', 'Toplam Lead', 'Olumlu', 'Takip', 'Satış', 'Ofis Ziyareti', 'Toplam Başarı', 'Olumsuz', 'Başarı %', 'Kalite %']);
+
+            (lastCampaignData.platform_performance || []).forEach(platform => {
+                const totalSuccess = (platform.positive || 0) + (platform.sales || 0) + (platform.office_visits || 0);
+                platformData.push([
+                    platform.platform_name,
+                    platform.total_leads,
+                    platform.positive || 0,
+                    platform.follow_up || 0,
+                    platform.sales || 0,
+                    platform.office_visits || 0,
+                    totalSuccess,
+                    platform.negative || 0,
+                    platform.success_rate ? platform.success_rate.toFixed(1) : '0',
+                    platform.quality_score ? platform.quality_score.toFixed(1) : '0'
+                ]);
+            });
+
+            const ws2 = XLSX.utils.aoa_to_sheet(platformData);
+            ws2['!cols'] = [{ wch: 30 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 25 }, { wch: 18 }, { wch: 18 }, { wch: 18 }];
+            XLSX.utils.book_append_sheet(wb, ws2, 'Platform Performans');
+
+            // Audience Performance Sheet
+            const audienceData = [];
+            audienceData.push(['Hedef Kitle', 'Platform', 'Toplam Lead', 'Olumlu', 'Takip', 'Satış', 'Ofis Ziyareti', 'Toplam Başarı', 'Başarı %', 'Kalite %']);
+
+            (lastCampaignData.audience_performance || []).forEach(audience => {
+                const totalSuccess = (audience.positive || 0) + (audience.sales || 0) + (audience.office_visits || 0);
+                audienceData.push([
+                    audience.audience_name,
+                    audience.platform_name,
+                    audience.total_leads,
+                    audience.positive || 0,
+                    audience.follow_up || 0,
+                    audience.sales || 0,
+                    audience.office_visits || 0,
+                    totalSuccess,
+                    audience.success_rate ? audience.success_rate.toFixed(1) : '0',
+                    audience.quality_score ? audience.quality_score.toFixed(1) : '0'
+                ]);
+            });
+
+            const ws3 = XLSX.utils.aoa_to_sheet(audienceData);
+            ws3['!cols'] = [{ wch: 30 }, { wch: 25 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 25 }, { wch: 18 }, { wch: 18 }];
+            XLSX.utils.book_append_sheet(wb, ws3, 'Hedef Kitle Performans');
+
+            // Top Campaigns Sheet
+            const topCampaignsData = [];
+            topCampaignsData.push(['Sıra', 'Hedef Kitle', 'Platform', 'Toplam Lead', 'Başarı Skoru', 'Satış', 'Dönüşüm %', 'Durum']);
+
+            (lastCampaignData.top_campaigns || []).forEach((campaign, index) => {
+                let status = 'Yüksek Performans';
+                if (campaign.success_rate < 30) status = 'Orta Performans';
+                if (campaign.success_rate < 15) status = 'Düşük Performans';
+
+                topCampaignsData.push([
+                    index + 1,
+                    campaign.audience_name,
+                    campaign.platform_name,
+                    campaign.total_leads,
+                    campaign.success_score ? campaign.success_score.toFixed(1) : '0',
+                    campaign.sales || 0,
+                    campaign.conversion_rate ? campaign.conversion_rate.toFixed(1) : '0',
+                    status
+                ]);
+            });
+
+            const ws4 = XLSX.utils.aoa_to_sheet(topCampaignsData);
+            ws4['!cols'] = [{ wch: 10 }, { wch: 30 }, { wch: 25 }, { wch: 18 }, { wch: 20 }, { wch: 15 }, { wch: 18 }, { wch: 25 }];
+            XLSX.utils.book_append_sheet(wb, ws4, 'En Başarılı Kampanyalar');
+
+            // Export charts as data sheets with SVG note
+            // Platform Distribution Chart Data
+            try {
+                const platformChartData = [];
+                platformChartData.push(['Platform Dağılımı - Grafik Verisi']);
+                platformChartData.push([]);
+                platformChartData.push(['Platform', 'Toplam Lead']);
+                (lastCampaignData.platform_performance || []).forEach(p => {
+                    platformChartData.push([p.platform_name, p.total_leads]);
+                });
+
+                const wsChart1 = XLSX.utils.aoa_to_sheet(platformChartData);
+                wsChart1['!cols'] = [{ wch: 30 }, { wch: 18 }];
+                XLSX.utils.book_append_sheet(wb, wsChart1, 'Platform Dağılımı Chart');
+            } catch (e) {
+                console.error('Error adding platform chart data:', e);
+            }
+
+            // Success Distribution Chart Data
+            try {
+                const successChartData = [];
+                successChartData.push(['Başarı Dağılımı - Grafik Verisi']);
+                successChartData.push([]);
+                successChartData.push(['Durum', 'Sayı']);
+                const successDist = lastCampaignData.success_distribution || {};
+                if (successDist.positive > 0) successChartData.push(['Olumlu', successDist.positive]);
+                if (successDist.follow_up > 0) successChartData.push(['Takip', successDist.follow_up]);
+                if (successDist.sales > 0) successChartData.push(['Satış', successDist.sales]);
+                if (successDist.office_visits > 0) successChartData.push(['Ofis Ziyareti', successDist.office_visits]);
+                if (successDist.negative > 0) successChartData.push(['Olumsuz', successDist.negative]);
+
+                const wsChart2 = XLSX.utils.aoa_to_sheet(successChartData);
+                wsChart2['!cols'] = [{ wch: 30 }, { wch: 18 }];
+                XLSX.utils.book_append_sheet(wb, wsChart2, 'Başarı Oranları Chart');
+            } catch (e) {
+                console.error('Error adding success chart data:', e);
+            }
+
+            // Trends Chart Data
+            try {
+                const trendsChartData = [];
+                trendsChartData.push(['Trend Analizi - Grafik Verisi']);
+                trendsChartData.push([]);
+
+                const trends = lastCampaignData.trends || [];
+                if (trends.length > 0) {
+                    const headers = ['Tarih'];
+                    const uniquePlatforms = [...new Set(trends.map(t => t.platform_name))];
+                    headers.push(...uniquePlatforms);
+                    trendsChartData.push(headers);
+
+                    const dateMap = {};
+                    trends.forEach(t => {
+                        if (!dateMap[t.date]) {
+                            dateMap[t.date] = {};
+                        }
+                        dateMap[t.date][t.platform_name] = t.total_leads;
+                    });
+
+                    Object.keys(dateMap).sort().forEach(date => {
+                        const row = [date];
+                        uniquePlatforms.forEach(platform => {
+                            row.push(dateMap[date][platform] || 0);
+                        });
+                        trendsChartData.push(row);
+                    });
+                }
+
+                const wsChart3 = XLSX.utils.aoa_to_sheet(trendsChartData);
+                wsChart3['!cols'] = [{ wch: 18 }, ...Array(10).fill({ wch: 18 })];
+                XLSX.utils.book_append_sheet(wb, wsChart3, 'Trend Analizi Chart');
+            } catch (e) {
+                console.error('Error adding trends chart data:', e);
+            }
+
+            const timestamp = new Date().toISOString().split('T')[0];
+            XLSX.writeFile(wb, `Kampanya_Analizi_${timestamp}.xlsx`);
+
+            console.log('Excel export completed');
+        }
+
+        // Export to PDF function
+        async function exportToPDF() {
+            if (!lastCampaignData) {
+                alert('Veri yok, önce filtreleri uygulayın');
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('l', 'mm', 'a4');
+
+            let yPos = 15;
+
+            const turkishToAscii = (text) => {
+                if (!text) return text;
+                const map = {
+                    'ç': 'c', 'Ç': 'C', 'ğ': 'g', 'Ğ': 'G', 'ı': 'i', 'İ': 'I',
+                    'ö': 'o', 'Ö': 'O', 'ş': 's', 'Ş': 'S', 'ü': 'u', 'Ü': 'U'
+                };
+                return text.replace(/[çÇğĞıİöÖşŞüÜ]/g, match => map[match] || match);
+            };
+
+            // Title
+            doc.setFontSize(20);
+            doc.setTextColor(40, 40, 40);
+            doc.text(turkishToAscii('Kampanya Performans Analizi Raporu'), 15, yPos);
+
+            // Date
+            yPos += 8;
+            doc.setFontSize(10);
+            doc.setTextColor(100, 100, 100);
+            const date = new Date().toLocaleDateString('tr-TR');
+            doc.text(`Rapor Tarihi: ${date}`, 15, yPos);
+
+            // Overview
+            yPos += 10;
+            doc.setFontSize(14);
+            doc.setTextColor(40, 40, 40);
+            doc.text(turkishToAscii('Genel Bakış'), 15, yPos);
+
+            const overview = lastCampaignData.overview || {};
+            yPos += 6;
+            doc.setFontSize(10);
+            doc.text(`Toplam Platform: ${overview.total_platforms || 0}`, 15, yPos);
+            doc.text(turkishToAscii(`Hedef Kitle Sayısı: ${overview.total_audiences || 0}`), 75, yPos);
+            doc.text(`Toplam Lead: ${overview.total_leads || 0}`, 150, yPos);
+            yPos += 6;
+            doc.text(turkishToAscii(`Başarı Oranı: ${overview.success_rate ? overview.success_rate.toFixed(1) + '%' : '0%'}`), 15, yPos);
+            doc.text(turkishToAscii(`Kalite Skoru: ${overview.quality_score ? overview.quality_score.toFixed(1) + '%' : '0%'}`), 75, yPos);
+
+            // Platform Performance Table
+            yPos += 12;
+            doc.setFontSize(13);
+            doc.setTextColor(0, 123, 255);
+            doc.text(turkishToAscii('Platform Performans Analizi (Başarı Yüzdesine Göre Sıralanmış)'), 15, yPos);
+
+            yPos += 5;
+            doc.setFontSize(9);
+            doc.setTextColor(100, 100, 100);
+            doc.text(turkishToAscii('Sıralama: Platformlar başarı yüzdesine göre sıralanmıştır. En yüksek dönüşüm oranına sahip kampanyalar üstte.'), 15, yPos);
+
+            yPos += 2;
+            const platformTableData = [];
+            platformTableData.push([
+                'Platform', 'Lead', 'Olumlu', 'Takip', turkishToAscii('Satış'),
+                turkishToAscii('Ofis Ziy.'), turkishToAscii('Top. Başarı'), turkishToAscii('Olumsuz'),
+                turkishToAscii('Başarı %'), turkishToAscii('Kalite %')
+            ]);
+
+            (lastCampaignData.platform_performance || []).forEach(platform => {
+                const totalSuccess = (platform.positive || 0) + (platform.sales || 0) + (platform.office_visits || 0);
+                platformTableData.push([
+                    turkishToAscii(platform.platform_name),
+                    platform.total_leads,
+                    platform.positive || 0,
+                    platform.follow_up || 0,
+                    platform.sales || 0,
+                    platform.office_visits || 0,
+                    totalSuccess,
+                    platform.negative || 0,
+                    (platform.success_rate ? platform.success_rate.toFixed(1) : '0'),
+                    (platform.quality_score ? platform.quality_score.toFixed(1) : '0')
+                ]);
+            });
+
+            doc.autoTable({
+                startY: yPos + 4,
+                head: [platformTableData[0]],
+                body: platformTableData.slice(1),
+                theme: 'grid',
+                styles: { fontSize: 8, cellPadding: 2.5, overflow: 'linebreak' },
+                headStyles: { fillColor: [0, 123, 255], textColor: 255, fontStyle: 'bold', halign: 'center' },
+                alternateRowStyles: { fillColor: [245, 245, 245] },
+                columnStyles: {
+                    0: { cellWidth: 35, halign: 'left' },
+                    1: { cellWidth: 18, halign: 'center' },
+                    2: { cellWidth: 18, halign: 'center', fillColor: [40, 167, 69], textColor: 255 },
+                    3: { cellWidth: 18, halign: 'center', fillColor: [255, 193, 7] },
+                    4: { cellWidth: 18, halign: 'center', fillColor: [0, 123, 255], textColor: 255 },
+                    5: { cellWidth: 20, halign: 'center', fillColor: [253, 126, 20], textColor: 255 },
+                    6: { cellWidth: 22, halign: 'center', fillColor: [52, 58, 64], textColor: 255, fontStyle: 'bold' },
+                    7: { cellWidth: 20, halign: 'center', fillColor: [220, 53, 69], textColor: 255 },
+                    8: { cellWidth: 20, halign: 'center' },
+                    9: { cellWidth: 20, halign: 'center' }
+                },
+                margin: { left: 15, right: 15 }
+            });
+
+            // Audience Performance Table (New Page)
+            doc.addPage();
+            yPos = 15;
+            doc.setFontSize(13);
+            doc.setTextColor(0, 123, 255);
+            doc.text(turkishToAscii('Hedef Kitle Performans Analizi'), 15, yPos);
+
+            const audienceTableData = [];
+            audienceTableData.push([
+                turkishToAscii('Hedef Kitle'), 'Platform', 'Lead', 'Olumlu',
+                'Takip', turkishToAscii('Satış'), turkishToAscii('Ofis Ziy.'),
+                turkishToAscii('Top. Başarı'), turkishToAscii('Başarı %'), turkishToAscii('Kalite %')
+            ]);
+
+            (lastCampaignData.audience_performance || []).slice(0, 40).forEach(audience => {
+                const totalSuccess = (audience.positive || 0) + (audience.sales || 0) + (audience.office_visits || 0);
+                audienceTableData.push([
+                    turkishToAscii(audience.audience_name),
+                    turkishToAscii(audience.platform_name),
+                    audience.total_leads,
+                    audience.positive || 0,
+                    audience.follow_up || 0,
+                    audience.sales || 0,
+                    audience.office_visits || 0,
+                    totalSuccess,
+                    (audience.success_rate ? audience.success_rate.toFixed(1) : '0'),
+                    (audience.quality_score ? audience.quality_score.toFixed(1) : '0')
+                ]);
+            });
+
+            doc.autoTable({
+                startY: yPos + 4,
+                head: [audienceTableData[0]],
+                body: audienceTableData.slice(1),
+                theme: 'grid',
+                styles: { fontSize: 7, cellPadding: 2, overflow: 'linebreak' },
+                headStyles: { fillColor: [0, 123, 255], textColor: 255, fontStyle: 'bold', halign: 'center' },
+                alternateRowStyles: { fillColor: [245, 245, 245] },
+                columnStyles: {
+                    0: { cellWidth: 40, halign: 'left' },
+                    1: { cellWidth: 35, halign: 'left' },
+                    2: { cellWidth: 18, halign: 'center' },
+                    3: { cellWidth: 18, halign: 'center', fillColor: [40, 167, 69], textColor: 255 },
+                    4: { cellWidth: 18, halign: 'center', fillColor: [255, 193, 7] },
+                    5: { cellWidth: 18, halign: 'center', fillColor: [0, 123, 255], textColor: 255 },
+                    6: { cellWidth: 20, halign: 'center', fillColor: [253, 126, 20], textColor: 255 },
+                    7: { cellWidth: 22, halign: 'center', fillColor: [52, 58, 64], textColor: 255, fontStyle: 'bold' },
+                    8: { cellWidth: 22, halign: 'center' },
+                    9: { cellWidth: 22, halign: 'center' }
+                },
+                margin: { left: 15, right: 15 }
+            });
+
+            // Top Campaigns Table (New Page)
+            doc.addPage();
+            yPos = 15;
+            doc.setFontSize(13);
+            doc.setTextColor(0, 123, 255);
+            doc.text(turkishToAscii('En Başarılı Kampanyalar'), 15, yPos);
+
+            const topCampaignsData = [];
+            topCampaignsData.push([
+                turkishToAscii('Sıra'), turkishToAscii('Hedef Kitle'), 'Platform',
+                'Lead', turkishToAscii('Başarı Skoru'), turkishToAscii('Satış'),
+                turkishToAscii('Dönüşüm %'), 'Durum'
+            ]);
+
+            (lastCampaignData.top_campaigns || []).forEach((campaign, index) => {
+                let status = turkishToAscii('Yüksek Performans');
+                if (campaign.success_rate < 30) status = 'Orta Performans';
+                if (campaign.success_rate < 15) status = turkishToAscii('Düşük Performans');
+
+                topCampaignsData.push([
+                    index + 1,
+                    turkishToAscii(campaign.audience_name),
+                    turkishToAscii(campaign.platform_name),
+                    campaign.total_leads,
+                    campaign.success_score ? campaign.success_score.toFixed(1) : '0',
+                    campaign.sales || 0,
+                    (campaign.conversion_rate ? campaign.conversion_rate.toFixed(1) : '0'),
+                    status
+                ]);
+            });
+
+            doc.autoTable({
+                startY: yPos + 4,
+                head: [topCampaignsData[0]],
+                body: topCampaignsData.slice(1),
+                theme: 'grid',
+                styles: { fontSize: 9, cellPadding: 3, overflow: 'linebreak' },
+                headStyles: { fillColor: [0, 123, 255], textColor: 255, fontStyle: 'bold', halign: 'center' },
+                alternateRowStyles: { fillColor: [245, 245, 245] },
+                columnStyles: {
+                    0: { cellWidth: 15, halign: 'center' },
+                    1: { cellWidth: 65, halign: 'left' },
+                    2: { cellWidth: 40, halign: 'left' },
+                    3: { cellWidth: 20, halign: 'center' },
+                    4: { cellWidth: 28, halign: 'center' },
+                    5: { cellWidth: 20, halign: 'center' },
+                    6: { cellWidth: 25, halign: 'center' },
+                    7: { cellWidth: 30, halign: 'center' }
+                },
+                margin: { left: 15, right: 15 }
+            });
+
+            // Charts (New Page)
+            doc.addPage();
+            yPos = 15;
+            doc.setFontSize(13);
+            doc.setTextColor(0, 123, 255);
+            doc.text(turkishToAscii('Grafikler'), 15, yPos);
+
+            try {
+                const platformCanvas = document.getElementById('platformChart');
+                if (platformCanvas) {
+                    const tempCanvas = document.createElement('canvas');
+                    const scale = 2;
+                    tempCanvas.width = platformCanvas.width * scale;
+                    tempCanvas.height = platformCanvas.height * scale;
+                    const tempCtx = tempCanvas.getContext('2d');
+                    tempCtx.scale(scale, scale);
+                    tempCtx.drawImage(platformCanvas, 0, 0, platformCanvas.width, platformCanvas.height);
+
+                    const platformImgData = tempCanvas.toDataURL('image/png', 1.0);
+                    doc.text(turkishToAscii('Platform Dağılımı'), 15, yPos + 5);
+                    doc.addImage(platformImgData, 'PNG', 15, yPos + 8, 120, 70);
+                }
+
+                const successCanvas = document.getElementById('successChart');
+                if (successCanvas) {
+                    const tempCanvas = document.createElement('canvas');
+                    const scale = 2;
+                    tempCanvas.width = successCanvas.width * scale;
+                    tempCanvas.height = successCanvas.height * scale;
+                    const tempCtx = tempCanvas.getContext('2d');
+                    tempCtx.scale(scale, scale);
+                    tempCtx.drawImage(successCanvas, 0, 0, successCanvas.width, successCanvas.height);
+
+                    doc.text(turkishToAscii('Başarı Oranları'), 155, yPos + 5);
+                    const successImgData = tempCanvas.toDataURL('image/png', 1.0);
+                    doc.addImage(successImgData, 'PNG', 155, yPos + 8, 120, 70);
+                }
+
+                const trendsCanvas = document.getElementById('trendsChart');
+                if (trendsCanvas) {
+                    const tempCanvas = document.createElement('canvas');
+                    const scale = 2;
+                    tempCanvas.width = trendsCanvas.width * scale;
+                    tempCanvas.height = trendsCanvas.height * scale;
+                    const tempCtx = tempCanvas.getContext('2d');
+                    tempCtx.scale(scale, scale);
+                    tempCtx.drawImage(trendsCanvas, 0, 0, trendsCanvas.width, trendsCanvas.height);
+
+                    doc.text(turkishToAscii('Kampanya Trend Analizi'), 15, yPos + 90);
+                    const trendsImgData = tempCanvas.toDataURL('image/png', 1.0);
+                    doc.addImage(trendsImgData, 'PNG', 15, yPos + 93, 260, 90);
+                }
+            } catch (error) {
+                console.error('Error adding charts to PDF:', error);
+                doc.text(turkishToAscii('Grafikler yüklenemedi'), 15, yPos + 10);
+            }
+
+            const timestamp = new Date().toISOString().split('T')[0];
+            doc.save(`Kampanya_Analizi_${timestamp}.pdf`);
+
+            console.log('PDF export completed');
+        }
+
+        // Global functions for chart toggles
+        window.toggleCampaignChartType = toggleCampaignChartType;
+        window.exportToExcel = exportToExcel;
+        window.exportToPDF = exportToPDF;
+    </script>
+</body>
+
+</html>

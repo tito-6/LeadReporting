@@ -1,0 +1,23 @@
+# Git
+.git
+.gitignore
+
+# Go
+bin/
+*.exe
+*.test
+*.prof
+go_run_output.txt
+
+# Data files (don't bake these into the image if they contain sensitive/prod data, but for now we exclude them so image starts clean)
+# leads_data.json
+# leads_data.json.bak
+# manual_sales.json
+# debug.json
+# *.xls
+# *.xlsx
+# *.csv
+
+# Docker
+Dockerfile
+.dockerignore
